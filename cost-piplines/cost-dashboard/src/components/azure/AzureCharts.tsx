@@ -79,7 +79,7 @@ interface EmptyChartMessageProps {
  */
 
 const PRICING_MODEL_COLORS = [
-    "#84cc16",
+    "#5B4EF5",
     "#7c3aed",
     "#0d9488",
     "#f59e0b",
@@ -88,8 +88,8 @@ const PRICING_MODEL_COLORS = [
 ];
 
 const AZURE_CATEGORY_COLORS = [
-    "#4d7c0f",
-    "#84cc16",
+    "#4338CA",
+    "#5B4EF5",
     "#0d9488",
     "#10b981",
     "#8b5cf6",
@@ -474,13 +474,13 @@ export function AzureCharts({
                                     >
                                         <stop
                                             offset="5%"
-                                            stopColor="#84cc16"
+                                            stopColor="#5B4EF5"
                                             stopOpacity={0.3}
                                         />
 
                                         <stop
                                             offset="95%"
-                                            stopColor="#84cc16"
+                                            stopColor="#5B4EF5"
                                             stopOpacity={0}
                                         />
                                     </linearGradient>
@@ -530,12 +530,12 @@ export function AzureCharts({
                                 {effectiveMonth && (
                                     <ReferenceLine
                                         x={effectiveMonth}
-                                        stroke="#84cc16"
+                                        stroke="#5B4EF5"
                                         strokeDasharray="4 4"
                                         strokeWidth={2}
                                         label={{
                                             value: "Selected",
-                                            fill: "#84cc16",
+                                            fill: "#5B4EF5",
                                             fontSize: 10,
                                             fontWeight: 600,
                                             position: "top",
@@ -547,12 +547,12 @@ export function AzureCharts({
                                     type="monotone"
                                     dataKey="Cost"
                                     name="Total Cost"
-                                    stroke="#84cc16"
+                                    stroke="#5B4EF5"
                                     strokeWidth={2.5}
                                     fill="url(#azureCostGradient)"
                                     activeDot={{
                                         r: 6,
-                                        fill: "#84cc16",
+                                        fill: "#5B4EF5",
                                         strokeWidth: 0,
                                     }}
                                 />
@@ -643,7 +643,7 @@ export function AzureCharts({
                                 <Bar
                                     dataKey="cost"
                                     name="Cost"
-                                    fill="#84cc16"
+                                    fill="#5B4EF5"
                                     radius={[0, 6, 6, 0]}
                                     barSize={18}
                                 />

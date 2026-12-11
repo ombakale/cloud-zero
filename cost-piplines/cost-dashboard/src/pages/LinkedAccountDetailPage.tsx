@@ -102,9 +102,9 @@ const formatCompactCurrency = (value: unknown) => {
 };
 
 const VISION_COLORS = [
-  "#84cc16", // Electric Blue
-  "#a3e635", // Cyan Neon
-  "#4d7c0f", // Purple
+  "#5B4EF5", // Electric Blue
+  "#7C6BFF", // Cyan Neon
+  "#4338CA", // Purple
   "#01b574", // Emerald Glow
   "#ffb547", // Amber
   "#e31a1a", // Red Coral
@@ -168,7 +168,7 @@ export function LinkedAccountDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center space-y-3 font-sans text-white">
-        <RefreshCw className="w-8 h-8 text-[#84cc16] animate-spin" />
+        <RefreshCw className="w-8 h-8 text-[#5B4EF5] animate-spin" />
         <p className="text-sm font-semibold text-white">
           Loading 360° Account Analytics & Live AWS Cost Explorer...
         </p>
@@ -213,7 +213,7 @@ export function LinkedAccountDetailPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans antialiased pb-12 selection:bg-[#84cc16] selection:text-white">
+    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans antialiased pb-12 selection:bg-[#5B4EF5] selection:text-white">
       {/* Top Breadcrumb Header Bar */}
       <header className="sticky top-0 z-40 bg-[#0a0a0a]/85 backdrop-blur-xl border-b border-white/10 px-6 py-3 shadow-sm flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -241,7 +241,7 @@ export function LinkedAccountDetailPage() {
             onClick={fetchDetails}
             className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.1] text-white transition-all cursor-pointer"
           >
-            <RefreshCw className="w-3 h-3 text-[#84cc16]" />
+            <RefreshCw className="w-3 h-3 text-[#5B4EF5]" />
             <span>Refresh Live AWS</span>
           </button>
         </div>
@@ -309,7 +309,7 @@ export function LinkedAccountDetailPage() {
                 {/* Owner Email from Organizations */}
                 {liveAws?.orgDetails?.email && (
                   <div className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#84cc16]" />
+                    <Mail className="w-3.5 h-3.5 text-[#5B4EF5]" />
                     <span className="text-[#a1a1aa]">Owner:</span>
                     <span className="font-medium text-white font-mono">
                       {liveAws.orgDetails.email}
@@ -514,7 +514,7 @@ export function LinkedAccountDetailPage() {
                           boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
                         }}
                       />
-                      <Bar dataKey="cost" fill="#84cc16" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="cost" fill="#5B4EF5" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -532,7 +532,7 @@ export function LinkedAccountDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-base font-bold tracking-tight text-white flex items-center gap-2">
-                    <Server className="w-4 h-4 text-[#84cc16]" />
+                    <Server className="w-4 h-4 text-[#5B4EF5]" />
                     Services Inside This Account
                   </CardTitle>
                   <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -656,7 +656,7 @@ export function LinkedAccountDetailPage() {
                         <TableCell className="py-2.5 px-4 text-right font-mono font-bold text-xs text-white">
                           {fmt(s.cost)}
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-right font-bold text-xs text-[#a3e635]">
+                        <TableCell className="py-2.5 px-4 text-right font-bold text-xs text-[#7C6BFF]">
                           {s.sharePct}%
                         </TableCell>
                       </TableRow>
@@ -675,7 +675,7 @@ export function LinkedAccountDetailPage() {
           <Card className="vision-card border-none">
             <CardHeader className="pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#84cc16]" />
+                <Globe className="w-4 h-4 text-[#5B4EF5]" />
                 <div>
                   <CardTitle className="text-base font-bold tracking-tight text-white">
                     Regional Footprint
@@ -701,7 +701,7 @@ export function LinkedAccountDetailPage() {
                       </div>
                       <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-[#84cc16] to-[#a3e635] rounded-full"
+                          className="h-full bg-gradient-to-r from-[#5B4EF5] to-[#7C6BFF] rounded-full"
                           style={{ width: `${Math.min(r.sharePct, 100)}%` }}
                         />
                       </div>

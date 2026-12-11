@@ -185,7 +185,7 @@ export function AzureSubscriptionsPage() {
         {/* Section Header (No Scope selector needed for Azure FOCUS storage export) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-[#84cc16]/15 text-[#a3e635]">
+            <div className="p-2 rounded-lg bg-[#5B4EF5]/15 text-[#7C6BFF]">
               <Layers className="h-5 w-5" />
             </div>
             <div>
@@ -193,7 +193,7 @@ export function AzureSubscriptionsPage() {
                 <h2 className="text-xl font-bold tracking-tight text-white">
                   Azure Subscriptions Directory
                 </h2>
-                <Badge variant="outline" className="text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/40 text-[#a3e635] border-sky-300 dark:border-sky-800">
+                <Badge variant="outline" className="text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/40 text-[#7C6BFF] border-sky-300 dark:border-sky-800">
                   FOCUS 1.0 Export
                 </Badge>
               </div>
@@ -259,7 +259,7 @@ export function AzureSubscriptionsPage() {
                     </span>
                   </div>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#84cc16]/15 text-[#a3e635] border border-[#84cc16]/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#5B4EF5]/15 text-[#7C6BFF] border border-[#5B4EF5]/30">
                   <Layers className="h-5 w-5" />
                 </div>
               </div>
@@ -307,7 +307,7 @@ export function AzureSubscriptionsPage() {
                     </span>
                   </div>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#84cc16]/15 text-[#a3e635] border border-[#84cc16]/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#5B4EF5]/15 text-[#7C6BFF] border border-[#5B4EF5]/30">
                   <PieChart className="h-5 w-5" />
                 </div>
               </div>
@@ -323,7 +323,7 @@ export function AzureSubscriptionsPage() {
                   <h3 className="text-lg font-bold text-white tracking-tight truncate" title={data.accounts[0]?.accountName}>
                     {data.accounts[0]?.accountName || "N/A"}
                   </h3>
-                  <p className="text-xs text-[#a3e635] font-semibold pt-0.5">
+                  <p className="text-xs text-[#7C6BFF] font-semibold pt-0.5">
                     {fmt(data.accounts[0]?.currentSpend || 0)}
                   </p>
                 </div>
@@ -356,7 +356,7 @@ export function AzureSubscriptionsPage() {
                     onClick={() => { setStatusFilter("ALL"); setCurrentPage(1); }}
                     className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                       statusFilter === "ALL"
-                        ? "bg-[#141414]/90 text-white text-[#a3e635] shadow-xs font-semibold"
+                        ? "bg-[#141414]/90 text-white text-[#7C6BFF] shadow-xs font-semibold"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -390,7 +390,7 @@ export function AzureSubscriptionsPage() {
                     onClick={() => { setBudgetFilter("ALL"); setCurrentPage(1); }}
                     className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                       budgetFilter === "ALL"
-                        ? "bg-[#141414]/90 text-white text-[#a3e635] shadow-xs font-semibold"
+                        ? "bg-[#141414]/90 text-white text-[#7C6BFF] shadow-xs font-semibold"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -400,7 +400,7 @@ export function AzureSubscriptionsPage() {
                     onClick={() => { setBudgetFilter("BUDGETED"); setCurrentPage(1); }}
                     className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
                       budgetFilter === "BUDGETED"
-                        ? "bg-[#141414]/90 text-white text-[#a3e635] shadow-xs font-semibold"
+                        ? "bg-[#141414]/90 text-white text-[#7C6BFF] shadow-xs font-semibold"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -439,7 +439,7 @@ export function AzureSubscriptionsPage() {
           <CardContent className="p-0">
             {loading ? (
               <div className="py-20 text-center space-y-3">
-                <RefreshCw className="w-6 h-6 text-[#84cc16] animate-spin mx-auto" />
+                <RefreshCw className="w-6 h-6 text-[#5B4EF5] animate-spin mx-auto" />
                 <p className="text-xs font-medium text-[#a1a1aa]">
                   Loading subscriptions from database...
                 </p>
@@ -450,7 +450,7 @@ export function AzureSubscriptionsPage() {
                 <p className="text-xs font-semibold text-rose-600">{error}</p>
                 <button
                   onClick={fetchSubscriptions}
-                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#84cc16] text-[#0a0a0a] font-bold hover:bg-[#a3e635] transition-colors"
+                  className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#5B4EF5] text-[#0a0a0a] font-bold hover:bg-[#7C6BFF] transition-colors"
                 >
                   Retry
                 </button>
@@ -464,7 +464,7 @@ export function AzureSubscriptionsPage() {
                     setStatusFilter("ALL");
                     setBudgetFilter("ALL");
                   }}
-                  className="text-xs text-[#a3e635] underline font-medium cursor-pointer"
+                  className="text-xs text-[#7C6BFF] underline font-medium cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -585,7 +585,7 @@ export function AzureSubscriptionsPage() {
                           {acc.hasBudget ? (
                             <Badge
                               variant="outline"
-                              className="bg-[#84cc16]/15 text-[#a3e635] border-[#84cc16]/30 text-[10px] font-semibold"
+                              className="bg-[#5B4EF5]/15 text-[#7C6BFF] border-[#5B4EF5]/30 text-[10px] font-semibold"
                             >
                               <ShieldCheck className="w-3 h-3 mr-1" />
                               Budgeted

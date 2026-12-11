@@ -12,7 +12,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-[#141414] text-white border border-white/[0.08] p-5 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.7)] hover:border-[#84cc16]/25 transition-all",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-[#141414] text-white border border-white/[0.08] p-5 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.7)] hover:border-[#5B4EF5]/25 transition-all",
         className
       )}
       {...props}

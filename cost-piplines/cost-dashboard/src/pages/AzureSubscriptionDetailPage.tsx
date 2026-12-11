@@ -91,9 +91,9 @@ const formatCompactCurrency = (value: unknown) => {
 };
 
 const PROFESSIONAL_COLORS = [
-  "#84cc16", // Sky 700
-  "#a3e635", // Sky 500
-  "#4d7c0f", // Indigo 600
+  "#5B4EF5", // Sky 700
+  "#7C6BFF", // Sky 500
+  "#4338CA", // Indigo 600
   "#bef264", // Indigo 500
   "#0d9488", // Teal 600
   "#059669", // Emerald 600
@@ -163,7 +163,7 @@ export function AzureSubscriptionDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center space-y-3 font-sans">
-        <RefreshCw className="w-8 h-8 text-[#84cc16] animate-spin" />
+        <RefreshCw className="w-8 h-8 text-[#5B4EF5] animate-spin" />
         <p className="text-sm font-semibold text-zinc-300">
           Loading 360° Azure Subscription Analytics & FOCUS Cost Data...
         </p>
@@ -189,7 +189,7 @@ export function AzureSubscriptionDetailPage() {
           </Link>
           <button
             onClick={fetchDetails}
-            className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#84cc16] text-[#0a0a0a] font-bold hover:bg-[#a3e635] transition-colors cursor-pointer"
+            className="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#5B4EF5] text-[#0a0a0a] font-bold hover:bg-[#7C6BFF] transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -236,7 +236,7 @@ export function AzureSubscriptionDetailPage() {
             onClick={fetchDetails}
             className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border border-white/10 bg-[#141414]/90 text-white hover:bg-muted text-white transition-colors cursor-pointer"
           >
-            <RefreshCw className="w-3 h-3 text-[#84cc16]" />
+            <RefreshCw className="w-3 h-3 text-[#5B4EF5]" />
             <span>Refresh Live Azure</span>
           </button>
         </div>
@@ -269,7 +269,7 @@ export function AzureSubscriptionDetailPage() {
                 {governance.hasBudget ? (
                   <Badge
                     variant="outline"
-                    className="bg-[#84cc16]/15 text-[#a3e635] border-[#84cc16]/30 text-[10px] font-semibold"
+                    className="bg-[#5B4EF5]/15 text-[#7C6BFF] border-[#5B4EF5]/30 text-[10px] font-semibold"
                   >
                     <ShieldCheck className="w-3 h-3 mr-1" />
                     Budgeted
@@ -315,7 +315,7 @@ export function AzureSubscriptionDetailPage() {
 
                 {/* Data Format */}
                 <div className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#84cc16]" />
+                  <Layers className="w-3.5 h-3.5 text-[#5B4EF5]" />
                   <span className="text-[#a1a1aa]">Data Standard:</span>
                   <span className="font-medium text-white">
                     FinOps FOCUS 1.0 Export
@@ -352,7 +352,7 @@ export function AzureSubscriptionDetailPage() {
                   Billed in active billing cycle
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#84cc16]/15 text-[#a3e635] border border-[#84cc16]/30">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#5B4EF5]/15 text-[#7C6BFF] border border-[#5B4EF5]/30">
                 <IndianRupee className="h-5 w-5" />
               </div>
             </div>
@@ -410,7 +410,7 @@ export function AzureSubscriptionDetailPage() {
                   </span>
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#84cc16]/15 text-[#a3e635] border border-[#84cc16]/30">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#5B4EF5]/15 text-[#7C6BFF] border border-[#5B4EF5]/30">
                 <Layers className="h-5 w-5" />
               </div>
             </div>
@@ -492,7 +492,7 @@ export function AzureSubscriptionDetailPage() {
                           fontSize: "12px",
                         }}
                       />
-                      <Bar dataKey="cost" fill="#84cc16" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="cost" fill="#5B4EF5" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -510,7 +510,7 @@ export function AzureSubscriptionDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-lg font-semibold tracking-tight text-white flex items-center gap-2">
-                    <Server className="w-4 h-4 text-[#84cc16]" />
+                    <Server className="w-4 h-4 text-[#5B4EF5]" />
                     Services Inside This Subscription
                   </CardTitle>
                   <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -633,7 +633,7 @@ export function AzureSubscriptionDetailPage() {
                         <TableCell className="py-2.5 px-4 text-right font-mono font-semibold text-xs text-white">
                           {fmt(s.cost)}
                         </TableCell>
-                        <TableCell className="py-2.5 px-4 text-right font-medium text-xs text-[#a3e635]">
+                        <TableCell className="py-2.5 px-4 text-right font-medium text-xs text-[#7C6BFF]">
                           {s.sharePct}%
                         </TableCell>
                       </TableRow>
@@ -652,7 +652,7 @@ export function AzureSubscriptionDetailPage() {
           <Card className="vision-card border-none">
             <CardHeader className="pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#84cc16]" />
+                <Globe className="w-4 h-4 text-[#5B4EF5]" />
                 <div>
                   <CardTitle className="text-lg font-semibold tracking-tight text-white">
                     Regional Footprint
@@ -678,7 +678,7 @@ export function AzureSubscriptionDetailPage() {
                       </div>
                       <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#84cc16] rounded-full"
+                          className="h-full bg-[#5B4EF5] rounded-full"
                           style={{ width: `${Math.min(r.sharePct, 100)}%` }}
                         />
                       </div>
@@ -701,7 +701,7 @@ export function AzureSubscriptionDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-lg font-semibold tracking-tight text-white flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-[#84cc16]" />
+                    <Layers className="w-4 h-4 text-[#5B4EF5]" />
                     Resource Groups Inside This Subscription
                   </CardTitle>
                   <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -737,7 +737,7 @@ export function AzureSubscriptionDetailPage() {
                       <TableCell className="py-2.5 px-4 text-right font-mono font-semibold text-xs text-white">
                         {fmt(rg.cost)}
                       </TableCell>
-                      <TableCell className="py-2.5 px-4 text-right font-medium text-xs text-[#a3e635]">
+                      <TableCell className="py-2.5 px-4 text-right font-medium text-xs text-[#7C6BFF]">
                         {rg.sharePct}%
                       </TableCell>
                     </TableRow>

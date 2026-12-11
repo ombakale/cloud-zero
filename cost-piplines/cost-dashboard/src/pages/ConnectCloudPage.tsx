@@ -195,7 +195,7 @@ export function ConnectCloudPage() {
       <header className="border-b border-white/10 bg-[#0a0a0a]/85 backdrop-blur-md px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#5B4EF5] flex items-center justify-center shadow-[0_4px_16px_rgba(132,204,22,0.35)] text-[#0a0a0a]">
+            <div className="w-10 h-10 rounded-xl bg-[#5B4EF5] flex items-center justify-center shadow-[0_4px_16px_rgba(91, 78, 245,0.35)] text-[#0a0a0a]">
               <Cloud className="w-5 h-5" />
             </div>
             <div>

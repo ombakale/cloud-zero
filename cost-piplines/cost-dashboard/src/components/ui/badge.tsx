@@ -9,7 +9,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#84cc16] text-[#0a0a0a] font-bold",
+        default: "bg-[#5B4EF5] text-[#0a0a0a] font-bold",
         secondary:
           "bg-[#1c1c1e] text-zinc-300 border-white/[0.08]",
         destructive:
@@ -18,7 +18,7 @@ const badgeVariants = cva(
           "border-white/[0.1] bg-[#0a0a0a] text-zinc-300",
         ghost:
           "hover:bg-white/[0.06] text-zinc-400",
-        link: "text-[#a3e635] underline-offset-4 hover:underline",
+        link: "text-[#7C6BFF] underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {

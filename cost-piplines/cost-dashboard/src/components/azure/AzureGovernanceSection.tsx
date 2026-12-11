@@ -225,7 +225,7 @@ export function AzureGovernanceSection({
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[#a1a1aa]">Active Month Spend</span>
-              <Building2 className="h-4 w-4 text-[#a3e635]" />
+              <Building2 className="h-4 w-4 text-[#7C6BFF]" />
             </div>
             <div className="mt-2">
               <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
