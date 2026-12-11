@@ -1,364 +1,456 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/lib/auth";
+import { CloudZeroLogo, AskKiraWidget } from "@/components/CloudZeroBrand";
 import {
+  ArrowRight,
+  AlertCircle,
+  Lock,
+  Mail,
+  User as UserIcon,
+  Building2,
   Cloud,
   Wallet,
-  Shield,
+  ShieldCheck,
   Layers,
   ChevronRight,
-  Mail,
-  Lock,
-  ArrowRight,
-  User,
+  Minimize2,
+  CheckCircle2,
 } from "lucide-react";
-import { CloudZeroLogo, AskKiraWidget } from "@/components/CloudZeroBrand";
-import { useAuth } from "@/lib/auth";
 
-const CAPABILITIES = [
+const FEATURE_CARDS = [
   {
-    id: "multi-cloud",
-    label: "Multi-Cloud Monitoring",
+    code: "[01]",
+    title: "Multi-Cloud Monitoring",
+    description:
+      "Connect AWS Cost Explorer and Azure Cost Management via read-only credentials. View pro-rated monthly totals, daily trends, and service-level breakdowns instantly.",
+    footer: "AWS & Azure Ready",
+    accent: "obscura-aura",
     icon: Cloud,
-    description: "Unified AWS, Azure & GCP spend telemetry in real time.",
   },
   {
-    id: "budget-alerts",
-    label: "Budget Alerts",
+    code: "[02]",
+    title: "Budget Alerts",
+    description:
+      "Monitor live budget caps, consumption percentages, and forecasted threshold violations across every linked member account with clear OK vs Exceeded indicators.",
+    footer: "Live Alert Webhooks",
+    accent: "obscura-ribbed",
     icon: Wallet,
-    description: "Automated threshold enforcement and anomaly alerts.",
   },
   {
-    id: "zero-trust",
-    label: "Zero-Trust Read-Only Access",
-    icon: Shield,
-    description: "Scoped IAM & RBAC connectors with zero write permissions.",
+    code: "[03]",
+    title: "Zero-Trust Read-Only Access",
+    description:
+      "Your credentials are used solely for read-only Cost Explorer & ARM Cost queries. No agent daemon runs inside your VPC. Your cluster data stays 100% private.",
+    footer: "SOC2 Type II Compliant Ready",
+    accent: "obscura-ribbed",
+    icon: ShieldCheck,
   },
   {
-    id: "virtual-tagging",
-    label: "Virtual Tagging",
+    code: "[04]",
+    title: "Virtual Tagging",
+    description:
+      "Allocate cloud expenses cleanly across engineering teams, departments, and linked accounts without waiting for upstream infrastructure tagging overhauls.",
+    footer: "Retroactive Allocation",
+    accent: "obscura-aura",
     icon: Layers,
-    description: "Map unallocated infrastructure to teams and cost centers.",
   },
 ];
 
 export function LoginPage() {
-  const navigate = useNavigate();
   const { loginBasic, signupBasic } = useAuth();
+  const navigate = useNavigate();
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [name, setName] = useState("");
+  const [department, setDepartment] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [activeCapability, setActiveCapability] = useState<string>("multi-cloud");
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [cardsExpanded, setCardsExpanded] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setError(null);
+    setSubmitting(true);
     try {
-      if (mode === "signin") {
-        await loginBasic(email || "admin@cloudzero.io", password || "password");
+      const result =
+        mode === "signin"
+          ? await loginBasic(email.trim(), password)
+          : await signupBasic(
+              name.trim(),
+              email.trim(),
+              password,
+              department.trim() || undefined
+            );
+
+      if (!result.success) {
+        setError(result.error || "Authentication failed.");
       } else {
-        await signupBasic(
-          name || "CloudZero User",
-          email || "user@cloudzero.io",
-          password || "password"
-        );
+        navigate("/aws");
       }
-      navigate("/aws");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
-  const handleSocialLogin = async () => {
-    setLoading(true);
+  const handleOAuth = async () => {
+    setError(null);
+    setSubmitting(true);
     try {
-      await loginBasic("sso@cloudzero.io", "sso");
+      await loginBasic("sso@cloudzero.io", "sso-login");
       navigate("/aws");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
-
-  const activeCapObj =
-    CAPABILITIES.find((c) => c.id === activeCapability) || CAPABILITIES[0];
 
   return (
-    <div className="relative min-h-screen bg-[#FFFFFF] text-[#14142B] font-sans antialiased overflow-x-hidden flex flex-col">
-      {/* Top-Center Soft Lavender Radial Glow */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[420px] w-[900px] rounded-full blur-[90px]"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(124, 107, 255, 0.22) 0%, rgba(165, 180, 252, 0.12) 45%, transparent 75%)",
-        }}
-      />
+    <div className="min-h-screen grid lg:grid-cols-12 bg-[#fcfbfc] text-[#121118] relative overflow-hidden selection:bg-indigo-500/20 selection:text-indigo-900">
+      {/* Top atmospheric cobalt-violet light bleed */}
+      <div className="pointer-events-none fixed -top-36 left-1/4 w-[44rem] h-[18rem] rounded-full obscura-aura opacity-35 blur-3xl" />
 
-      {/* Top-Left Brand Header */}
-      <header className="relative z-10 w-full px-6 sm:px-10 pt-7 pb-4">
-        <div className="mx-auto max-w-[1280px] flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="cursor-pointer focus:outline-none"
-          >
-            <CloudZeroLogo size="md" />
-          </button>
+      {/* Left Obscura Interactive Showcase */}
+      <div className="hidden lg:flex lg:col-span-7 relative flex-col justify-between p-10 xl:p-14">
+        <div className="relative z-10 flex items-center justify-between">
+          <CloudZeroLogo size="lg" variant="dark" />
+          {cardsExpanded && (
+            <button
+              type="button"
+              onClick={() => setCardsExpanded(false)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-[#f6f1f5] hover:bg-white px-3 py-1.5 text-xs font-semibold text-[#121118] shadow-2xs transition-all cursor-pointer"
+            >
+              <Minimize2 className="w-3.5 h-3.5 text-indigo-600" />
+              <span>Collapse</span>
+            </button>
+          )}
         </div>
-      </header>
 
-      {/* Main Two-Column Auth Layout */}
-      <main className="relative z-10 flex-1 flex items-center justify-center px-6 sm:px-10 py-8">
-        <div className="mx-auto w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT: Tilted Back Card + Vibrant Purple-Indigo Capabilities Card */}
-          <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="relative w-full max-w-[400px] py-4">
-              {/* Tilted Back Card */}
+        <div className="relative z-10 my-auto flex items-center justify-center py-6">
+          {!cardsExpanded ? (
+            <div className="relative flex items-center justify-center">
+              {/* Peeking Back-Left Ribbed Card */}
               <div
-                aria-hidden="true"
-                className="hidden sm:block absolute -left-7 top-7 bottom-5 w-[170px] -rotate-[7deg] rounded-[20px] bg-white border border-[#ECEAF5] shadow-[0_18px_40px_-14px_rgba(20,20,43,0.12)] overflow-hidden"
+                onClick={() => setCardsExpanded(true)}
+                className="hidden lg:flex flex-col justify-between w-56 h-72 rounded-2xl bg-[#f4eff3] border border-black/[0.08] shadow-[0_24px_60px_-20px_rgba(18,17,24,0.22)] overflow-hidden absolute -left-16 top-5 -rotate-[5deg] z-0 transition-all duration-500 hover:-left-20 hover:-rotate-[7deg] cursor-pointer"
               >
-                <div className="bg-[#12111F] px-3.5 py-2.5">
-                  <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-white/90">
-                    CLOUDZERO
-                  </span>
-                </div>
-                <div className="p-4 space-y-2.5">
-                  <div className="h-2 w-20 rounded-full bg-[#F1EFF8]" />
-                  <div className="h-2 w-14 rounded-full bg-[#F6F5FA]" />
-                </div>
-              </div>
-
-              {/* Front Gradient Feature Card */}
-              <div
-                className="relative z-10 rounded-[24px] p-7 text-white shadow-[0_28px_60px_-16px_rgba(91,78,245,0.45)] border border-white/25 overflow-hidden"
-                style={{
-                  background:
-                    "linear-gradient(145deg, #7B69FF 0%, #5B4EF5 48%, #7DA8FF 100%)",
-                }}
-              >
-                {/* Soft inner ambient glow */}
-                <div
-                  className="pointer-events-none absolute -bottom-16 -right-12 h-52 w-52 rounded-full opacity-55 blur-2xl"
-                  style={{
-                    background:
-                      "radial-gradient(circle, #93C5FD 0%, transparent 70%)",
-                  }}
-                />
-
-                <p className="relative z-10 text-[13px] font-medium text-white/90 leading-snug mb-5">
-                  Click to explore
-                  <br />
-                  platform capabilities.
-                </p>
-
-                <div className="relative z-10 space-y-2.5">
-                  {CAPABILITIES.map((cap) => {
-                    const Icon = cap.icon;
-                    const isSelected = activeCapability === cap.id;
-                    return (
-                      <button
-                        key={cap.id}
-                        type="button"
-                        onClick={() => setActiveCapability(cap.id)}
-                        className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-[13px] font-medium transition-all cursor-pointer border ${
-                          isSelected
-                            ? "bg-white/25 border-white/40 shadow-sm"
-                            : "bg-white/12 hover:bg-white/20 border-white/15"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3 text-white">
-                          <Icon className="h-4 w-4 text-white/90 shrink-0" />
-                          <span>{cap.label}</span>
-                        </span>
-                        <ChevronRight className="h-3.5 w-3.5 text-white/75" />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Selected capability micro-caption + bottom wordmark */}
-                <div className="relative z-10 mt-6 flex items-end justify-between gap-4">
-                  <span className="text-[17px] font-bold tracking-tight text-white">
+                <div className="h-14 obscura-ribbed px-4 py-3 flex items-center justify-between text-white cz-force-white">
+                  <span className="text-[10px] font-semibold tracking-tight uppercase leading-tight">
                     CloudZero
                   </span>
-                  <span className="text-[10.5px] text-white/80 text-right max-w-[190px] leading-tight">
-                    {activeCapObj.description}
-                  </span>
                 </div>
+                <div className="p-4 my-auto text-center">
+                  <p className="text-xs font-medium text-[#121118]/80 leading-snug">
+                    Click to explore
+                    <br />
+                    all capabilities.
+                  </p>
+                </div>
+                <div className="h-4" />
               </div>
-            </div>
-          </div>
 
-          {/* RIGHT: Sign In / Create Account Card */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-start">
-            <div className="w-full max-w-[400px]">
-              <h1 className="text-[26px] font-bold tracking-tight text-[#14142B]">
-                {mode === "signin" ? "Sign in to CloudZero" : "Create your account"}
-              </h1>
-              <p className="text-[13px] text-[#6E6D7A] mt-1.5 mb-5 leading-relaxed">
-                Enter your email &amp; password or continue with Google or GitHub.
-              </p>
+              {/* Main Clickable Hero Obscura Aura Card */}
+              <button
+                type="button"
+                onClick={() => setCardsExpanded(true)}
+                className="obscura-float group relative z-10 w-[380px] max-w-full rounded-2xl bg-[#f4eff3] border border-black/[0.08] shadow-[0_36px_90px_-22px_rgba(79,70,229,0.4)] overflow-hidden text-left transition-all duration-500 hover:scale-[1.015] cursor-pointer"
+              >
+                <div className="obscura-aura cz-force-white p-6 flex flex-col justify-between gap-6 text-white">
+                  <div className="flex items-start justify-between">
+                    <p className="text-xs font-light tracking-[-0.01em] text-white/90">
+                      Click to explore
+                      <br />
+                      platform capabilities.
+                    </p>
+                  </div>
 
-              {/* Soft Lavender Card Container */}
-              <div className="rounded-[22px] bg-[#F8F7FC] border border-[#ECEAF5] p-6 shadow-[0_10px_34px_-12px_rgba(20,20,43,0.06)]">
-                {/* Pill Tab Switcher */}
-                <div className="grid grid-cols-2 rounded-full bg-[#EFEFF5] p-1 mb-5">
-                  <button
-                    type="button"
-                    onClick={() => setMode("signin")}
-                    className={`rounded-full py-2 text-xs font-semibold transition-all cursor-pointer ${
-                      mode === "signin"
-                        ? "bg-[#0F0F14] text-white shadow-sm cz-force-white"
-                        : "text-[#5A5968] hover:text-[#14142B]"
-                    }`}
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode("signup")}
-                    className={`rounded-full py-2 text-xs font-semibold transition-all cursor-pointer ${
-                      mode === "signup"
-                        ? "bg-[#0F0F14] text-white shadow-sm cz-force-white"
-                        : "text-[#5A5968] hover:text-[#14142B]"
-                    }`}
-                  >
-                    Create Account
-                  </button>
+                  <div className="space-y-2">
+                    {FEATURE_CARDS.map((card) => {
+                      const Icon = card.icon;
+                      return (
+                        <div
+                          key={card.code}
+                          className="flex items-center justify-between rounded-xl bg-white/12 backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-white transition-colors group-hover:bg-white/18"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <Icon className="w-3.5 h-3.5 text-white/85 shrink-0" />
+                            <span className="font-display text-xs font-semibold tracking-tight truncate">
+                              {card.title}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-3.5 h-3.5 text-white/75 shrink-0" />
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div>
+                    <h2 className="font-display text-xl font-semibold tracking-[-0.03em] leading-none text-white">
+                      CloudZero
+                    </h2>
+                  </div>
                 </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {mode === "signup" && (
-                    <div>
-                      <label className="block text-xs font-semibold text-[#1E1E2E] mb-1.5">
-                        Full Name
-                      </label>
-                      <div className="relative">
-                        <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9E9DAE]" />
-                        <input
-                          type="text"
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Alex Morgan"
-                          className="w-full rounded-xl bg-white border border-[#E6E4F0] focus:border-[#635BFF] focus:ring-2 focus:ring-[#635BFF]/15 pl-10 pr-3.5 py-2.5 text-[13px] text-[#14142B] placeholder:text-[#9E9DAE] outline-none transition-all"
-                        />
+              </button>
+            </div>
+          ) : (
+            <div className="w-full max-w-[660px] grid sm:grid-cols-2 gap-4">
+              {FEATURE_CARDS.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.code}
+                    onClick={() => setCardsExpanded(false)}
+                    style={{ animationDelay: `${idx * 120}ms` }}
+                    className="obscura-expand group rounded-2xl border border-black/[0.08] bg-[#f4eff3] shadow-[0_18px_45px_-20px_rgba(79,70,229,0.28)] overflow-hidden flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_55px_-18px_rgba(79,70,229,0.36)] cursor-pointer"
+                  >
+                    <div
+                      className={`${card.accent} cz-force-white px-5 py-4 flex items-center justify-between text-white`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-8 w-8 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                          <Icon className="w-4 h-4 text-white" />
+                        </div>
                       </div>
                     </div>
-                  )}
 
+                    <div className="p-5 bg-white flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <h3 className="font-display text-base font-bold tracking-tight text-[#121118]">
+                          {card.title}
+                        </h3>
+                        <p className="text-xs text-[#686375] leading-relaxed">
+                          {card.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between">
+                        <span className="font-mono text-[11px] font-semibold text-indigo-600">
+                          {card.footer}
+                        </span>
+                        <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="relative z-10 h-4" />
+      </div>
+
+      {/* Right Auth Panel */}
+      <div className="lg:col-span-5 flex flex-col justify-center items-center p-6 sm:p-10 relative">
+        <div className="relative z-10 w-full max-w-[420px] space-y-6 obscura-in">
+          <div className="lg:hidden flex flex-col items-center text-center mb-4">
+            <CloudZeroLogo size="lg" variant="dark" />
+          </div>
+
+          <div className="space-y-1.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#121118]">
+              {mode === "signin" ? "Sign in to CloudZero" : "Create your account"}
+            </h1>
+            <p className="text-sm text-[#686375]">
+              {mode === "signin"
+                ? "Enter your email & password or continue with Google or GitHub."
+                : "Register to submit cloud requests and monitor your accounts."}
+            </p>
+          </div>
+
+          {/* Auth Card */}
+          <div className="rounded-2xl border border-black/[0.08] bg-[#f6f1f5]/90 p-6 sm:p-7 shadow-[0_20px_50px_-20px_rgba(18,17,24,0.12)] backdrop-blur-xl space-y-5">
+            {/* Mode Switcher */}
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/80 border border-black/[0.06]">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("signin");
+                  setError(null);
+                }}
+                className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === "signin"
+                    ? "bg-[#121118] text-white cz-force-white shadow-xs"
+                    : "text-[#686375] hover:text-[#121118]"
+                }`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("signup");
+                  setError(null);
+                }}
+                className={`py-2 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mode === "signup"
+                    ? "bg-[#121118] text-white cz-force-white shadow-xs"
+                    : "text-[#686375] hover:text-[#121118]"
+                }`}
+              >
+                Create Account
+              </button>
+            </div>
+
+            {error && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 text-xs flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCredentialsSubmit} className="space-y-4">
+              {mode === "signup" && (
+                <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#1E1E2E] mb-1.5">
-                      Email Address
+                    <label className="block text-xs font-medium text-[#121118] mb-1.5">
+                      Full Name
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9E9DAE]" />
+                      <UserIcon className="w-4 h-4 text-[#686375] absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
-                        className="w-full rounded-xl bg-white border border-[#E6E4F0] focus:border-[#635BFF] focus:ring-2 focus:ring-[#635BFF]/15 pl-10 pr-3.5 py-2.5 text-[13px] text-[#14142B] placeholder:text-[#9E9DAE] outline-none transition-all"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Jane Doe"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-black/10 text-sm text-[#121118] placeholder:text-[#686375]/70 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1E1E2E] mb-1.5">
-                      Password
+                    <label className="block text-xs font-medium text-[#121118] mb-1.5">
+                      Department
                     </label>
                     <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9E9DAE]" />
+                      <Building2 className="w-4 h-4 text-[#686375] absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        className="w-full rounded-xl bg-white border border-[#E6E4F0] focus:border-[#635BFF] focus:ring-2 focus:ring-[#635BFF]/15 pl-10 pr-3.5 py-2.5 text-[13px] text-[#14142B] placeholder:text-[#9E9DAE] outline-none transition-all"
+                        type="text"
+                        value={department}
+                        onChange={(e) => setDepartment(e.target.value)}
+                        placeholder="Engineering"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-black/10 text-sm text-[#121118] placeholder:text-[#686375]/70 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
                       />
                     </div>
                   </div>
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="cz-btn-primary cz-force-white w-full rounded-full py-2.5 text-[13px] font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 mt-1"
-                  >
-                    <span>
-                      {loading
-                        ? "Authenticating..."
-                        : mode === "signin"
-                        ? "Sign In"
-                        : "Create Account"}
-                    </span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </form>
-
-                {/* Divider */}
-                <div className="my-5 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-[#E6E4F0]" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9E9DAE]">
-                    OR CONTINUE WITH
-                  </span>
-                  <div className="h-px flex-1 bg-[#E6E4F0]" />
                 </div>
+              )}
 
-                {/* Social Providers */}
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSocialLogin}
-                    className="flex items-center justify-center gap-2 rounded-full bg-white border border-[#E6E4F0] hover:border-[#D7D2FE] hover:bg-[#FAF9FD] py-2.5 text-xs font-semibold text-[#1E1E2E] transition-all cursor-pointer shadow-xs"
-                  >
-                    {/* Google G */}
-                    <svg className="h-4 w-4" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
-                      />
-                    </svg>
-                    <span>Google</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleSocialLogin}
-                    className="flex items-center justify-center gap-2 rounded-full bg-white border border-[#E6E4F0] hover:border-[#D7D2FE] hover:bg-[#FAF9FD] py-2.5 text-xs font-semibold text-[#1E1E2E] transition-all cursor-pointer shadow-xs"
-                  >
-                    {/* GitHub Octocat */}
-                    <svg
-                      className="h-4 w-4 text-[#14142B]"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-                      />
-                    </svg>
-                    <span>GitHub</span>
-                  </button>
+              <div>
+                <label className="block text-xs font-medium text-[#121118] mb-1.5">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-[#686375] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    autoComplete="email"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-sm text-[#121118] placeholder:text-[#686375]/70 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+                  />
                 </div>
               </div>
+
+              <div>
+                <label className="block text-xs font-medium text-[#121118] mb-1.5">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-[#686375] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    autoComplete={
+                      mode === "signin" ? "current-password" : "new-password"
+                    }
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-sm text-[#121118] placeholder:text-[#686375]/70 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl obscura-aura cz-force-white text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              >
+                <span>
+                  {submitting
+                    ? mode === "signin"
+                      ? "Signing in..."
+                      : "Creating account..."
+                    : mode === "signin"
+                    ? "Sign In"
+                    : "Create Account"}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-black/[0.08]" />
+              </div>
+              <div className="relative flex justify-center text-[11px] uppercase tracking-wider">
+                <span className="bg-[#f6f1f5] px-3 text-[#686375]">
+                  or continue with
+                </span>
+              </div>
+            </div>
+
+            {/* Google & GitHub SSO */}
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={handleOAuth}
+                disabled={submitting}
+                className="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-white hover:bg-white/80 border border-black/10 text-[#121118] text-xs font-semibold shadow-2xs transition-all disabled:opacity-60 cursor-pointer"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path
+                    fill="#EA4335"
+                    d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M3.6 7.3l3.2 2.3C7.7 7.5 9.7 6 12 6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 8.3 2.5 5.1 4.6 3.6 7.3z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M12 21.5c2.5 0 4.6-.8 6.2-2.3l-2.9-2.4c-.8.6-1.8 1-3.3 1-3.8 0-5.1-2.5-5.4-3.8l-3.2 2.5C5 19.3 8.2 21.5 12 21.5z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.2-1 2.2-2 2.9l2.9 2.4c1.7-1.6 2.8-4 2.8-7.6z"
+                  />
+                </svg>
+                <span>Google</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOAuth}
+                disabled={submitting}
+                className="flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl bg-white hover:bg-white/80 border border-black/10 text-[#121118] text-xs font-semibold shadow-2xs transition-all disabled:opacity-60 cursor-pointer"
+              >
+                <svg className="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+                <span>GitHub</span>
+              </button>
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
       <AskKiraWidget />
     </div>

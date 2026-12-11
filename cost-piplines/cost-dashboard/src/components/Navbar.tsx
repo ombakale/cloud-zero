@@ -66,19 +66,17 @@ export function Navbar({
   const contextSubtitle = isMultiCloud
     ? "Multi-Cloud"
     : isInventory
-    ? "AI Inventory"
+    ? "Resource Inventory"
     : effectiveProvider === "azure"
     ? "Azure Analytics"
     : "AWS Analytics";
 
-  const initials = user?.name
-    ? user.name
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "OB";
+  const initials = (user?.name || user?.email || "OB")
+    .split(/[\s@._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((s) => s[0]?.toUpperCase())
+    .join("");
 
   const handleSwitchProvider = (provider: Provider) => {
     onProviderChange?.(provider);
@@ -90,114 +88,100 @@ export function Navbar({
     navigate("/login");
   };
 
+  const navItemClass = (active: boolean) =>
+    `flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+      active
+        ? "bg-card text-indigo-600 shadow-xs ring-1 ring-border/70"
+        : "text-muted-foreground hover:text-foreground hover:bg-card/50"
+    }`;
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#ECEAF5] dark:border-white/10 bg-white/95 dark:bg-[#0d0d16]/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1640px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: CloudZero Logo + Context Subtitle */}
-        <div className="flex items-center gap-4">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-card/85 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-4">
+        {/* Brand + Segmented Nav */}
+        <div className="flex items-center gap-5 min-w-0">
           <Link
             to={effectiveProvider === "azure" ? "/azure" : "/aws"}
-            className="transition-opacity hover:opacity-90"
+            className="flex items-center gap-3 group shrink-0"
             title="CloudZero"
           >
             <CloudZeroLogo size="sm" subtitle={contextSubtitle} />
           </Link>
+
+          <nav className="hidden md:flex items-center gap-1 bg-muted/75 p-1 rounded-xl border border-border/70">
+            <Link to="/overview" className={navItemClass(isMultiCloud)}>
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Multi-Cloud</span>
+            </Link>
+
+            <Link
+              to={effectiveProvider === "azure" ? "/azure" : "/aws"}
+              className={navItemClass(isOverview)}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>Overview</span>
+            </Link>
+
+            <Link
+              to={
+                effectiveProvider === "azure"
+                  ? "/azure/subscriptions"
+                  : "/linked-accounts"
+              }
+              className={navItemClass(isLinkedAccounts)}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>
+                {effectiveProvider === "azure"
+                  ? "Subscriptions"
+                  : "Linked Accounts"}
+              </span>
+            </Link>
+
+            <Link to="/ai-usage" className={navItemClass(isInventory)}>
+              <Box className="w-3.5 h-3.5" />
+              <span>Inventory</span>
+            </Link>
+          </nav>
         </div>
 
-        {/* Center: Pill Navigation Tabs */}
-        <nav className="hidden md:flex items-center gap-1.5 text-[12.5px]">
-          <Link
-            to="/overview"
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-              isMultiCloud
-                ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE] font-semibold"
-                : "text-[#5A5968] hover:text-[#14142B] hover:bg-[#F7F6FA] border border-transparent font-medium"
-            }`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Multi-Cloud</span>
-          </Link>
-
-          <Link
-            to={effectiveProvider === "azure" ? "/azure" : "/aws"}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-              isOverview
-                ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE] font-semibold"
-                : "text-[#5A5968] hover:text-[#14142B] hover:bg-[#F7F6FA] border border-transparent font-medium"
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span>Overview</span>
-          </Link>
-
-          <Link
-            to={
-              effectiveProvider === "azure"
-                ? "/azure/subscriptions"
-                : "/linked-accounts"
-            }
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-              isLinkedAccounts
-                ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE] font-semibold"
-                : "text-[#5A5968] hover:text-[#14142B] hover:bg-[#F7F6FA] border border-transparent font-medium"
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>
-              {effectiveProvider === "azure" ? "Subscriptions" : "Linked Accounts"}
-            </span>
-          </Link>
-
-          <Link
-            to="/ai-usage"
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-              isInventory
-                ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE] font-semibold"
-                : "text-[#5A5968] hover:text-[#14142B] hover:bg-[#F7F6FA] border border-transparent font-medium"
-            }`}
-          >
-            <Box className="w-3.5 h-3.5" />
-            <span>Inventory</span>
-          </Link>
-        </nav>
-
-        {/* Right: Provider Dots Pill + Avatar + Sign Out */}
-        <div className="flex items-center gap-2.5">
-          <div className="hidden sm:flex items-center gap-1 rounded-full bg-[#FAF9FD] border border-[#ECEAF5] px-2 py-1 text-[11.5px] font-semibold">
+        {/* Right Controls: Provider Toggle + User Initials + Logout */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="hidden sm:flex items-center gap-1 bg-muted/80 p-1 rounded-xl border border-border/70 h-9">
             <button
               type="button"
               onClick={() => handleSwitchProvider("aws")}
-              className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
+              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 effectiveProvider === "aws" && !isMultiCloud
-                  ? "bg-white text-[#14142B] shadow-2xs"
-                  : "text-[#6E6D7A] hover:text-[#14142B]"
+                  ? "bg-card text-indigo-600 shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
               <span>AWS</span>
             </button>
             <button
               type="button"
               onClick={() => handleSwitchProvider("azure")}
-              className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
+              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 effectiveProvider === "azure" && !isMultiCloud
-                  ? "bg-white text-[#14142B] shadow-2xs"
-                  : "text-[#6E6D7A] hover:text-[#14142B]"
+                  ? "bg-card text-sky-600 shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
               <span>Azure</span>
             </button>
             <button
               type="button"
               onClick={() => navigate("/overview")}
-              className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer ${
+              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 isMultiCloud
-                  ? "bg-white text-[#14142B] shadow-2xs"
-                  : "text-[#6E6D7A] hover:text-[#14142B]"
+                  ? "bg-card text-emerald-600 shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span>GCP</span>
             </button>
           </div>
@@ -206,7 +190,7 @@ export function Navbar({
             type="button"
             onClick={() => navigate("/connect")}
             title={user?.email || "Connect Cloud Account"}
-            className="h-8 w-8 rounded-full bg-[#ECE9FE] hover:bg-[#E0DCFE] text-[#5B4EF5] text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-full bg-[#ece4f8] hover:bg-indigo-100 text-[#2e2466] text-[11px] font-bold flex items-center justify-center transition-colors cursor-pointer ring-1 ring-border/70"
           >
             {initials}
           </button>
@@ -216,59 +200,11 @@ export function Navbar({
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className="h-8 w-8 rounded-full hover:bg-[#F7F6FA] text-[#6E6D7A] hover:text-[#14142B] flex items-center justify-center transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
-      </div>
-
-      {/* Mobile Subnav */}
-      <div className="flex md:hidden overflow-x-auto border-t border-[#ECEAF5] px-4 py-2 gap-2 scrollbar-none bg-white">
-        <Link
-          to="/overview"
-          className={`px-3 py-1 text-xs font-semibold rounded-full shrink-0 ${
-            isMultiCloud
-              ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE]"
-              : "text-[#6E6D7A]"
-          }`}
-        >
-          Multi-Cloud
-        </Link>
-        <Link
-          to={effectiveProvider === "azure" ? "/azure" : "/aws"}
-          className={`px-3 py-1 text-xs font-semibold rounded-full shrink-0 ${
-            isOverview
-              ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE]"
-              : "text-[#6E6D7A]"
-          }`}
-        >
-          Overview
-        </Link>
-        <Link
-          to={
-            effectiveProvider === "azure"
-              ? "/azure/subscriptions"
-              : "/linked-accounts"
-          }
-          className={`px-3 py-1 text-xs font-semibold rounded-full shrink-0 ${
-            isLinkedAccounts
-              ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE]"
-              : "text-[#6E6D7A]"
-          }`}
-        >
-          {effectiveProvider === "azure" ? "Subscriptions" : "Linked Accounts"}
-        </Link>
-        <Link
-          to="/ai-usage"
-          className={`px-3 py-1 text-xs font-semibold rounded-full shrink-0 ${
-            isInventory
-              ? "bg-[#F2F0FF] text-[#5B4EF5] border border-[#D8D3FE]"
-              : "text-[#6E6D7A]"
-          }`}
-        >
-          Inventory
-        </Link>
       </div>
     </header>
   );

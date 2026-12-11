@@ -109,24 +109,24 @@ export function KpiCards({ selectedMonth, basePath = "/data" }: KpiCardsProps) {
 
   return (
     <section className="space-y-4">
-      {/* Section Header matching CloudZero screenshot */}
+      {/* Section Header matching Obscura CloudZero screenshot */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-full bg-[#F1EFFF] border border-[#E0DCFE] flex items-center justify-center text-[#5B4EF5] shrink-0">
+          <div className="h-9 w-9 rounded-full bg-[#ece4f8] border border-indigo-500/20 flex items-center justify-center text-indigo-600 shrink-0">
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-[15.5px] font-bold tracking-tight text-[#14142B]">
+            <h2 className="font-display text-[15.5px] font-bold tracking-tight text-foreground">
               AWS Organization &amp; Budget Governance
             </h2>
-            <p className="text-[11.5px] text-[#6E6D7A]">
+            <p className="text-[11.5px] text-muted-foreground">
               Account inventory, budget enforcement, and unbudgeted financial exposure
             </p>
           </div>
         </div>
 
-        <div className="rounded-full bg-[#FAF9FD] border border-[#ECEAF5] px-3.5 py-1.5 text-[11.5px] font-semibold text-[#14142B]">
-          Reporting Period: <span className="text-[#5B4EF5]">{periodLabel}</span>
+        <div className="rounded-xl bg-card border border-border px-3.5 py-1.5 text-[11.5px] font-semibold text-foreground">
+          Reporting Period: <span className="text-indigo-600 font-mono">{periodLabel}</span>
         </div>
       </div>
 

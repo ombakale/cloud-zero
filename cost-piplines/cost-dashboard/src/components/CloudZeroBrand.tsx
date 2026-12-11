@@ -4,65 +4,62 @@ import { useNavigate } from "react-router-dom";
 
 interface CloudZeroLogoProps {
   size?: "sm" | "md" | "lg";
+  variant?: "auto" | "light" | "dark";
   subtitle?: string;
   showWordmark?: boolean;
 }
 
 export function CloudZeroLogo({
   size = "md",
+  variant = "auto",
   subtitle,
   showWordmark = true,
 }: CloudZeroLogoProps) {
-  const orbSize =
+  const iconDims =
     size === "sm" ? "h-8 w-8" : size === "lg" ? "h-10 w-10" : "h-9 w-9";
   const textSize =
-    size === "sm" ? "text-[15px]" : size === "lg" ? "text-lg" : "text-[16px]";
+    size === "sm" ? "text-base" : size === "lg" ? "text-xl" : "text-lg";
+
+  const textColor =
+    variant === "light"
+      ? "text-white"
+      : variant === "dark"
+      ? "text-[#121118]"
+      : "text-foreground";
 
   return (
-    <div className="flex items-center gap-2.5 select-none">
-      {/* Glossy Purple-Blue Gradient Orb */}
+    <div className="inline-flex items-center gap-2.5 select-none">
+      {/* Sleek Geometric CloudZero Crest (Obscura Aura) */}
       <div
-        className={`relative ${orbSize} shrink-0 rounded-full flex items-center justify-center shadow-[0_6px_18px_-3px_rgba(91,78,245,0.45)]`}
-        style={{
-          background:
-            "radial-gradient(circle at 30% 25%, #9B8CFF 0%, #635BFF 45%, #3B49DF 85%, #2D32B8 100%)",
-        }}
+        className={`${iconDims} relative shrink-0 rounded-xl overflow-hidden shadow-[0_6px_18px_rgba(79,70,229,0.28)] ring-1 ring-black/10 obscura-aura flex items-center justify-center`}
       >
-        {/* Subtle inner specular highlight */}
-        <div
-          className="absolute inset-[1.5px] rounded-full opacity-40 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.75), transparent 55%)",
-          }}
-        />
-        {/* Concentric Eye / Zero Ring Motif */}
-        <svg
-          viewBox="0 0 24 24"
-          className="w-[54%] h-[54%] text-white relative z-10"
-          fill="none"
-        >
-          <circle
-            cx="12"
-            cy="12"
-            r="6.2"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeOpacity="0.85"
+        <svg viewBox="0 0 32 32" fill="none" className="w-5 h-5">
+          <path
+            d="M8.5 18.5C8.5 14.3579 11.8579 11 16 11C19.3137 11 22.1268 13.1492 23.1246 16.125"
+            stroke="white"
+            strokeWidth="2.4"
+            strokeLinecap="round"
           />
-          <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+          <path
+            d="M23.5 15.5C23.5 19.6421 20.1421 23 16 23C12.6863 23 9.8732 20.8508 8.8754 17.875"
+            stroke="white"
+            strokeOpacity="0.6"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <circle cx="16" cy="17" r="2.2" fill="white" />
         </svg>
       </div>
 
       {showWordmark && (
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex items-center gap-2.5">
           <span
-            className={`${textSize} font-bold tracking-tight text-[#14142B] dark:text-white`}
+            className={`${textSize} font-display font-bold tracking-[-0.035em] leading-none ${textColor}`}
           >
             CloudZero
           </span>
           {subtitle && (
-            <span className="text-[12px] font-medium text-[#6E6D7A] dark:text-zinc-400">
+            <span className="hidden lg:inline-block pl-2.5 border-l border-border text-[11px] font-medium text-muted-foreground">
               {subtitle}
             </span>
           )}
@@ -79,19 +76,18 @@ export function AskKiraWidget() {
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
-      {/* Expanded Quick Tour Popover */}
       {isOpen && (
-        <div className="w-[300px] rounded-2xl bg-white dark:bg-[#151523] border border-[#ECEAF5] dark:border-white/10 shadow-[0_20px_50px_-12px_rgba(20,20,43,0.22)] p-4 text-left animate-in fade-in slide-in-from-bottom-2 duration-150">
+        <div className="w-[300px] rounded-2xl bg-white dark:bg-[#120f1e] border border-black/[0.08] dark:border-white/10 shadow-[0_20px_50px_-12px_rgba(18,17,24,0.22)] p-4 text-left">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#7C6BFF] to-[#5B4EF5] flex items-center justify-center text-white cz-force-white">
+              <div className="h-7 w-7 rounded-full obscura-aura flex items-center justify-center text-white cz-force-white">
                 <Sparkles className="h-3.5 w-3.5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-[#14142B] dark:text-white">
+                <p className="text-xs font-bold text-[#121118] dark:text-white">
                   Kira AI Guide
                 </p>
-                <p className="text-[10px] text-[#6E6D7A]">
+                <p className="text-[10px] text-[#686375]">
                   Quick navigation &amp; portal help
                 </p>
               </div>
@@ -99,7 +95,7 @@ export function AskKiraWidget() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-[#9E9DAE] hover:text-[#14142B] p-1 rounded-lg cursor-pointer"
+              className="text-[#686375] hover:text-[#121118] p-1 rounded-lg cursor-pointer"
               aria-label="Close Kira Guide"
             >
               <X className="h-3.5 w-3.5" />
@@ -113,10 +109,10 @@ export function AskKiraWidget() {
                 setIsOpen(false);
                 navigate("/aws");
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF9FD] hover:bg-[#F1EFFF] border border-[#ECEAF5] text-[#14142B] font-medium transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#f6f1f5] hover:bg-[#ece4f8] border border-black/[0.06] text-[#121118] font-medium transition-colors cursor-pointer"
             >
               <span>AWS Spend &amp; Governance</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#5B4EF5]" />
+              <ArrowRight className="h-3.5 w-3.5 text-indigo-600" />
             </button>
             <button
               type="button"
@@ -124,10 +120,10 @@ export function AskKiraWidget() {
                 setIsOpen(false);
                 navigate("/azure");
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF9FD] hover:bg-[#F1EFFF] border border-[#ECEAF5] text-[#14142B] font-medium transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#f6f1f5] hover:bg-[#ece4f8] border border-black/[0.06] text-[#121118] font-medium transition-colors cursor-pointer"
             >
               <span>Azure Analytics &amp; Budgets</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#5B4EF5]" />
+              <ArrowRight className="h-3.5 w-3.5 text-indigo-600" />
             </button>
             <button
               type="button"
@@ -135,10 +131,10 @@ export function AskKiraWidget() {
                 setIsOpen(false);
                 navigate("/overview");
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF9FD] hover:bg-[#F1EFFF] border border-[#ECEAF5] text-[#14142B] font-medium transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#f6f1f5] hover:bg-[#ece4f8] border border-black/[0.06] text-[#121118] font-medium transition-colors cursor-pointer"
             >
               <span>Multi-Cloud Command Center</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#5B4EF5]" />
+              <ArrowRight className="h-3.5 w-3.5 text-indigo-600" />
             </button>
             <button
               type="button"
@@ -146,34 +142,33 @@ export function AskKiraWidget() {
                 setIsOpen(false);
                 navigate("/connect");
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF9FD] hover:bg-[#F1EFFF] border border-[#ECEAF5] text-[#14142B] font-medium transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#f6f1f5] hover:bg-[#ece4f8] border border-black/[0.06] text-[#121118] font-medium transition-colors cursor-pointer"
             >
               <span>Connect Cloud Account</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#5B4EF5]" />
+              <ArrowRight className="h-3.5 w-3.5 text-indigo-600" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Speech Bubble */}
       {showBubble && !isOpen && (
-        <div className="relative flex items-start gap-2.5 rounded-2xl bg-white dark:bg-[#151523] border border-[#ECEAF5] dark:border-white/10 px-3.5 py-2.5 shadow-[0_12px_30px_-8px_rgba(20,20,43,0.16)] max-w-[245px]">
-          <div className="relative h-7 w-7 shrink-0 rounded-full bg-gradient-to-tr from-[#7C6BFF] to-[#5B4EF5] flex items-center justify-center text-white mt-0.5 cz-force-white">
+        <div className="relative flex items-start gap-2.5 rounded-2xl bg-white dark:bg-[#120f1e] border border-black/[0.08] dark:border-white/10 px-3.5 py-2.5 shadow-[0_12px_30px_-8px_rgba(18,17,24,0.16)] max-w-[245px]">
+          <div className="relative h-7 w-7 shrink-0 rounded-full obscura-aura flex items-center justify-center text-white mt-0.5 cz-force-white">
             <Sparkles className="h-3.5 w-3.5" />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#10B981] ring-2 ring-white" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white" />
           </div>
           <div className="text-left pr-3">
-            <p className="text-[11.5px] font-bold text-[#14142B] dark:text-white leading-tight">
+            <p className="text-[11.5px] font-bold text-[#121118] dark:text-white leading-tight">
               Hi, I&apos;m Kira! <span aria-hidden="true">👋</span>
             </p>
-            <p className="text-[10.5px] text-[#6E6D7A] dark:text-zinc-400 leading-snug mt-0.5">
+            <p className="text-[10.5px] text-[#686375] dark:text-zinc-400 leading-snug mt-0.5">
               Need a quick tour of the app or forms?
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowBubble(false)}
-            className="absolute top-2 right-2 text-[#9E9DAE] hover:text-[#14142B] p-0.5 cursor-pointer"
+            className="absolute top-2 right-2 text-[#686375] hover:text-[#121118] p-0.5 cursor-pointer"
             aria-label="Dismiss Kira prompt"
           >
             <X className="h-3 w-3" />
@@ -181,20 +176,19 @@ export function AskKiraWidget() {
         </div>
       )}
 
-      {/* Dark Pill Trigger */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="cz-force-white group flex items-center gap-2.5 rounded-full bg-[#11111D] hover:bg-[#1B1B2D] text-white pl-2.5 pr-4 py-2 shadow-[0_14px_30px_-8px_rgba(17,17,29,0.45)] border border-white/10 transition-all cursor-pointer"
+        className="cz-force-white group flex items-center gap-2.5 rounded-full bg-[#121118] hover:bg-[#1c1a26] text-white pl-2.5 pr-4 py-2 shadow-[0_14px_30px_-8px_rgba(18,17,24,0.45)] border border-white/10 transition-all cursor-pointer"
       >
-        <div className="relative h-7 w-7 rounded-full bg-gradient-to-tr from-[#7C6BFF] to-[#5B4EF5] flex items-center justify-center">
+        <div className="relative h-7 w-7 rounded-full obscura-aura flex items-center justify-center">
           <Sparkles className="h-3.5 w-3.5 text-white" />
-          <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#10B981] ring-2 ring-[#11111D]" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-[#121118]" />
         </div>
         <div className="text-left leading-tight">
           <div className="flex items-center gap-1.5">
             <span className="text-xs font-bold text-white">Ask Kira</span>
-            <span className="rounded bg-[#5B4EF5] px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-white">
+            <span className="rounded bg-indigo-600 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wide text-white">
               AI
             </span>
           </div>

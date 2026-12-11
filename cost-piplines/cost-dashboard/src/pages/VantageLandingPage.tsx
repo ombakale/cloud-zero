@@ -88,11 +88,9 @@ export function VantageLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-[#5B4EF5] selection:text-white font-sans antialiased relative overflow-x-hidden">
-      {/* Background ambient radial glow effects */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[1000px] rounded-full bg-gradient-to-b from-[#5B4EF5]/20 via-[#7C6BFF]/10 to-transparent blur-[140px]" />
-      <div className="pointer-events-none absolute top-[900px] -left-40 h-[500px] w-[600px] rounded-full bg-[#4338CA]/15 blur-[150px]" />
-      <div className="pointer-events-none absolute top-[1600px] -right-40 h-[500px] w-[600px] rounded-full bg-[#5B4EF5]/15 blur-[150px]" />
+    <div className="min-h-screen bg-[#fcfbfc] bg-finops-grid text-[#121118] selection:bg-indigo-500/20 selection:text-indigo-900 font-sans antialiased relative overflow-x-hidden">
+      {/* Top atmospheric cobalt-violet light bleed */}
+      <div className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 h-[420px] w-[900px] rounded-full obscura-aura opacity-20 blur-[120px]" />
 
       {/* ================================================================= */}
       {/* NAVIGATION BAR                                                    */}
@@ -146,7 +144,7 @@ export function VantageLandingPage() {
 
             <button
               onClick={handleTryNow}
-              className="cz-btn-primary cz-force-white flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer"
+              className="obscura-aura cz-force-white flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
             >
               <span>Try Now</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -187,7 +185,7 @@ export function VantageLandingPage() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             onClick={handleTryNow}
-            className="cz-btn-primary cz-force-white group flex items-center gap-3 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-all cursor-pointer"
+            className="obscura-aura cz-force-white group flex items-center gap-3 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
           >
             <span>Try Now</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
