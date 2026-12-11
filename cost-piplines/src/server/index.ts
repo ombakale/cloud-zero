@@ -10,6 +10,7 @@ import authRoutes from './routes/auth.ts';
 import awsRoutes from './routes/aws.ts';
 import azureRoutes from './routes/azure.ts';
 import connectRoutes from './routes/connect.ts';
+import aiUsageRoutes from './routes/ai-usage.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -29,6 +30,7 @@ app.use('/api/connect', connectRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/aws', awsRoutes);
 app.use('/api/azure', azureRoutes);
+app.use('/api/ai-usage', aiUsageRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

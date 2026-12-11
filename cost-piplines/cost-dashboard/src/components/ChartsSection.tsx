@@ -35,18 +35,18 @@ const formatFullCurrency = (value: unknown) => {
   return `$${(isNaN(num) ? 0 : num).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 };
 
-// Vision UI neon vibrant color palette
+// CloudZero Indigo / Lavender / Semantic Palette
 const VISION_COLORS = [
-  "#84cc16", // Electric Blue
-  "#a3e635", // Cyan
-  "#7551ff", // Purple
-  "#01b574", // Emerald
-  "#ffb547", // Amber
-  "#2cd9ff", // Ice
-  "#e31a1a", // Red
-  "#a1a1aa", // Slate
-  "#38bdf8", // Sky
-  "#c084fc", // Lavender
+  "#5B4EF5", // Primary Indigo
+  "#7C6BFF", // Soft Violet
+  "#3B82F6", // Sky Blue
+  "#10B981", // Emerald
+  "#F59E0B", // Amber
+  "#EC4899", // Rose Pink
+  "#06B6D4", // Cyan
+  "#8B5CF6", // Purple
+  "#6366F1", // Periwinkle
+  "#64748B", // Slate
 ];
 
 interface ChartsSectionProps {
@@ -150,28 +150,28 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
             <AreaChart data={trendData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
               <defs>
                 <linearGradient id="visionAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#84cc16" stopOpacity={0.7} />
-                  <stop offset="95%" stopColor="#84cc16" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#635BFF" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#635BFF" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.08)" vertical={false} />
-              <XAxis dataKey="Month" stroke="#a1a1aa" fontSize={11} tickLine={false} axisLine={false} dy={8} />
-              <YAxis stroke="#a1a1aa" fontSize={11} tickLine={false} axisLine={false} tickFormatter={formatCompactCurrency} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F0EEF8" vertical={false} />
+              <XAxis dataKey="Month" stroke="#6E6D7A" fontSize={11} tickLine={false} axisLine={false} dy={8} />
+              <YAxis stroke="#6E6D7A" fontSize={11} tickLine={false} axisLine={false} tickFormatter={formatCompactCurrency} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "rgba(20, 20, 20, 0.96)",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                  borderRadius: "14px",
-                  backdropFilter: "blur(20px)",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #ECEAF5",
+                  borderRadius: "12px",
+                  boxShadow: "0 10px 25px -5px rgba(20, 20, 43, 0.12)",
                   fontSize: "12px",
-                  color: "#ffffff",
+                  color: "#14142B",
                 }}
                 formatter={(value) => [formatFullCurrency(value), "Total Spend"]}
               />
               {isSelectedMonthInTrend && (
                 <ReferenceLine
                   x={selectedMonth}
-                  stroke="#a3e635"
+                  stroke="#5B4EF5"
                   strokeDasharray="3 3"
                   strokeWidth={2}
                 />
@@ -179,10 +179,10 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
               <Area
                 type="monotone"
                 dataKey="Total Cost"
-                stroke="#84cc16"
+                stroke="#5B4EF5"
                 fill="url(#visionAreaGradient)"
-                strokeWidth={3}
-                activeDot={{ r: 6, strokeWidth: 0, fill: "#a3e635" }}
+                strokeWidth={2.5}
+                activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff", fill: "#5B4EF5" }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -204,14 +204,14 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
             >
               <defs>
                 <linearGradient id="visionBarGradient" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#84cc16" stopOpacity={0.8} />
-                  <stop offset="100%" stopColor="#a3e635" stopOpacity={1} />
+                  <stop offset="0%" stopColor="#5B4EF5" stopOpacity={0.85} />
+                  <stop offset="100%" stopColor="#7C6BFF" stopOpacity={1} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.08)" horizontal={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F0EEF8" horizontal={false} />
               <XAxis
                 type="number"
-                stroke="#a1a1aa"
+                stroke="#6E6D7A"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
@@ -222,7 +222,7 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
                 type="category"
                 dataKey="Service"
                 width={110}
-                stroke="#a1a1aa"
+                stroke="#6E6D7A"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
@@ -231,12 +231,12 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "rgba(20, 20, 20, 0.96)",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                  borderRadius: "14px",
-                  backdropFilter: "blur(20px)",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #ECEAF5",
+                  borderRadius: "12px",
+                  boxShadow: "0 10px 25px -5px rgba(20, 20, 43, 0.12)",
                   fontSize: "12px",
-                  color: "#ffffff",
+                  color: "#14142B",
                 }}
                 formatter={(value) => [formatFullCurrency(value), "Cost"]}
               />
@@ -276,12 +276,12 @@ export function ChartsSection({ selectedMonth, basePath = "/data" }: ChartsSecti
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "rgba(20, 20, 20, 0.96)",
-                    border: "1px solid rgba(255, 255, 255, 0.15)",
-                    borderRadius: "14px",
-                    backdropFilter: "blur(20px)",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #ECEAF5",
+                    borderRadius: "12px",
+                    boxShadow: "0 10px 25px -5px rgba(20, 20, 43, 0.12)",
                     fontSize: "12px",
-                    color: "#ffffff",
+                    color: "#14142B",
                   }}
                   formatter={(value) => [formatFullCurrency(value), "Cost"]}
                 />

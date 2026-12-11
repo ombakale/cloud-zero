@@ -430,7 +430,7 @@ export function OrganizationGovernanceSection({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <CardTitle className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-[#84cc16]" />
+                  <TrendingUp className="h-4 w-4 text-[#5B4EF5]" />
                   Top 5 Spends
                 </CardTitle>
                 <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -484,7 +484,7 @@ export function OrganizationGovernanceSection({
                             <span
                               className={`inline-flex h-5 w-5 items-center justify-center rounded-lg text-[10px] font-bold ${
                                 idx === 0
-                                  ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                                  ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                                   : "bg-white/10 text-[#a1a1aa]"
                               }`}
                             >
@@ -514,7 +514,7 @@ export function OrganizationGovernanceSection({
                             <div className="flex items-center gap-1.5">
                               <div className="flex-1 bg-white/10 rounded-full h-1.5 overflow-hidden">
                                 <div
-                                  className="h-full bg-gradient-to-r from-[#84cc16] to-[#a3e635] rounded-full transition-all"
+                                  className="h-full bg-gradient-to-r from-[#5B4EF5] to-[#7C6BFF] rounded-full transition-all"
                                   style={{ width: `${Math.min(100, sharePct)}%` }}
                                 />
                               </div>
@@ -598,7 +598,7 @@ export function OrganizationGovernanceSection({
                   setSearchUnbudgeted(e.target.value);
                   setPageUnbudgeted(1);
                 }}
-                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#84cc16] focus:outline-none transition-all"
+                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#5B4EF5] focus:outline-none transition-all"
               />
             </div>
 
@@ -713,7 +713,7 @@ export function OrganizationGovernanceSection({
                   setSearchBudgets(e.target.value);
                   setPageBudgets(1);
                 }}
-                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#84cc16] focus:outline-none transition-all"
+                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#5B4EF5] focus:outline-none transition-all"
               />
             </div>
 

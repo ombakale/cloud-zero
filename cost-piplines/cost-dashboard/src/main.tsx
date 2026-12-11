@@ -10,8 +10,10 @@ import { LinkedAccountsPage } from './pages/LinkedAccountsPage.tsx'
 import { LinkedAccountDetailPage } from './pages/LinkedAccountDetailPage.tsx'
 import { AzureSubscriptionsPage } from './pages/AzureSubscriptionsPage.tsx'
 import { AzureSubscriptionDetailPage } from './pages/AzureSubscriptionDetailPage.tsx'
+import { AiUsagePage } from './pages/AiUsagePage.tsx'
 import { AuthProvider } from './lib/auth.tsx'
 import { applyTheme, getInitialTheme } from './components/ThemeToggle.tsx'
+import { LoginPage } from './pages/LoginPage.tsx'
 
 applyTheme(getInitialTheme());
 
@@ -47,6 +49,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/dashboard" element={<App />} />
           <Route path="/azure" element={<App />} />
 
+          {/* AI token usage (OpenAI, Anthropic, Gemini) */}
+          <Route path="/ai-usage" element={<AiUsagePage />} />
+
           {/* AWS Linked Accounts Directory */}
           <Route path="/linked-accounts" element={<LinkedAccountsPage />} />
           <Route path="/linked-accounts/:linkedAccountId/*" element={<LinkedAccountDetailPage />} />
@@ -60,9 +65,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/azure/linked-accounts/:subscriptionId/*" element={<AzureSubscriptionDetailPage />} />
           <Route path="/azure/linked-accounts/:subscriptionId" element={<AzureSubscriptionDetailPage />} />
 
-          {/* Redirects */}
+          {/* Redirects & Auth */}
           <Route path="/newrequest" element={<Navigate to="/connect" replace />} />
-          <Route path="/login" element={<Navigate to="/connect" replace />} />
+          <Route path="/login" element={<LoginPage />} />
 
           {/* Fallback Catch-all: redirect to landing page */}
           <Route path="*" element={<Navigate to="/" replace />} />

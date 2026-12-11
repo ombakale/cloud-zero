@@ -183,25 +183,25 @@ export function ConnectCloudPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col justify-between selection:bg-[#84cc16] selection:text-[#0a0a0a]">
+    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col justify-between selection:bg-[#5B4EF5] selection:text-[#0a0a0a]">
       {/* Background ambient decorative glow */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#84cc16]/10 blur-[130px] rounded-full" />
-        <div className="absolute top-1/3 -left-32 w-[500px] h-[300px] bg-[#84cc16]/10 blur-[140px] rounded-full" />
-        <div className="absolute top-1/3 -right-32 w-[500px] h-[300px] bg-[#a3e635]/10 blur-[140px] rounded-full" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#5B4EF5]/10 blur-[130px] rounded-full" />
+        <div className="absolute top-1/3 -left-32 w-[500px] h-[300px] bg-[#5B4EF5]/10 blur-[140px] rounded-full" />
+        <div className="absolute top-1/3 -right-32 w-[500px] h-[300px] bg-[#7C6BFF]/10 blur-[140px] rounded-full" />
       </div>
 
       {/* Top Header */}
       <header className="border-b border-white/10 bg-[#0a0a0a]/85 backdrop-blur-md px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#84cc16] flex items-center justify-center shadow-[0_4px_16px_rgba(132,204,22,0.35)] text-[#0a0a0a]">
+            <div className="w-10 h-10 rounded-xl bg-[#5B4EF5] flex items-center justify-center shadow-[0_4px_16px_rgba(132,204,22,0.35)] text-[#0a0a0a]">
               <Cloud className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-base tracking-tight text-white">Cloud Cost Intelligence</span>
-                <Badge variant="outline" className="text-[10px] px-2 py-0.5 border-[#84cc16]/30 text-[#a3e635] bg-[#84cc16]/10">
+                <Badge variant="outline" className="text-[10px] px-2 py-0.5 border-[#5B4EF5]/30 text-[#7C6BFF] bg-[#5B4EF5]/10">
                   FinOps Engine
                 </Badge>
               </div>
@@ -214,9 +214,9 @@ export function ConnectCloudPage() {
             {status?.isConnected && (
               <button
                 onClick={() => navigate(status.activeProvider === "azure" ? "/azure" : "/aws")}
-                className="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-xl border border-white/10 hover:border-[#84cc16]/40 bg-[#141414] text-white transition-all cursor-pointer"
+                className="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-xl border border-white/10 hover:border-[#5B4EF5]/40 bg-[#141414] text-white transition-all cursor-pointer"
               >
-                <Activity className="w-3.5 h-3.5 text-[#84cc16] animate-pulse" />
+                <Activity className="w-3.5 h-3.5 text-[#5B4EF5] animate-pulse" />
                 <span>Active: {status.accountName || status.activeProvider?.toUpperCase()}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#a1a1aa]" />
               </button>
@@ -231,7 +231,7 @@ export function ConnectCloudPage() {
         {step === "select-provider" && (
           <div className="space-y-8 animate-in fade-in zoom-in-95 duration-300">
             <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#84cc16]/15 border border-[#84cc16]/30 text-[#a3e635] mb-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#5B4EF5]/15 border border-[#5B4EF5]/30 text-[#7C6BFF] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 Select Environment
               </div>
@@ -250,11 +250,11 @@ export function ConnectCloudPage() {
                 className="group relative wm-block p-7 cursor-pointer flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#84cc16]/15 border border-[#84cc16]/30 flex items-center justify-center text-[#a3e635] group-hover:scale-105 group-hover:bg-[#84cc16] group-hover:text-[#0a0a0a] transition-all">
+                  <div className="w-14 h-14 rounded-2xl bg-[#5B4EF5]/15 border border-[#5B4EF5]/30 flex items-center justify-center text-[#7C6BFF] group-hover:scale-105 group-hover:bg-[#5B4EF5] group-hover:text-[#0a0a0a] transition-all">
                     <Server className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-[#a3e635] transition-colors">
+                    <h3 className="text-xl font-bold text-white group-hover:text-[#7C6BFF] transition-colors">
                       Amazon Web Services (AWS)
                     </h3>
                     <p className="text-xs text-[#a1a1aa] mt-2 leading-relaxed">
@@ -265,7 +265,7 @@ export function ConnectCloudPage() {
 
                 <div className="pt-6 border-t border-white/10 mt-6 flex items-center justify-between">
                   <span className="text-xs text-[#a1a1aa] font-mono">AWS_ACCESS_KEY_ID</span>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#a3e635] group-hover:translate-x-1 transition-transform">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7C6BFF] group-hover:translate-x-1 transition-transform">
                     <span>Connect AWS</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
@@ -278,11 +278,11 @@ export function ConnectCloudPage() {
                 className="group relative wm-block p-7 cursor-pointer flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#84cc16]/15 border border-[#84cc16]/30 flex items-center justify-center text-[#a3e635] group-hover:scale-105 group-hover:bg-[#84cc16] group-hover:text-[#0a0a0a] transition-all">
+                  <div className="w-14 h-14 rounded-2xl bg-[#5B4EF5]/15 border border-[#5B4EF5]/30 flex items-center justify-center text-[#7C6BFF] group-hover:scale-105 group-hover:bg-[#5B4EF5] group-hover:text-[#0a0a0a] transition-all">
                     <Globe className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-[#a3e635] transition-colors">
+                    <h3 className="text-xl font-bold text-white group-hover:text-[#7C6BFF] transition-colors">
                       Microsoft Azure
                     </h3>
                     <p className="text-xs text-[#a1a1aa] mt-2 leading-relaxed">
@@ -293,7 +293,7 @@ export function ConnectCloudPage() {
 
                 <div className="pt-6 border-t border-white/10 mt-6 flex items-center justify-between">
                   <span className="text-xs text-[#a1a1aa] font-mono">AZURE_TENANT_ID</span>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#a3e635] group-hover:translate-x-1 transition-transform">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7C6BFF] group-hover:translate-x-1 transition-transform">
                     <span>Connect Azure</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
@@ -328,7 +328,7 @@ export function ConnectCloudPage() {
 
             <div className="wm-block p-8 relative">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#84cc16] flex items-center justify-center text-[#0a0a0a]">
+                <div className="w-10 h-10 rounded-xl bg-[#5B4EF5] flex items-center justify-center text-[#0a0a0a]">
                   <Server className="w-5 h-5" />
                 </div>
                 <div>
@@ -360,7 +360,7 @@ export function ConnectCloudPage() {
                       value={awsAccessKeyId}
                       onChange={(e) => setAwsAccessKeyId(e.target.value)}
                       placeholder="AKIAIOSFODNN7EXAMPLE"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                   </div>
                 </div>
@@ -377,7 +377,7 @@ export function ConnectCloudPage() {
                       value={awsSecretAccessKey}
                       onChange={(e) => setAwsSecretAccessKey(e.target.value)}
                       placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 pr-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 pr-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                     <button
                       type="button"
@@ -397,7 +397,7 @@ export function ConnectCloudPage() {
                     <select
                       value={awsRegion}
                       onChange={(e) => setAwsRegion(e.target.value)}
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     >
                       <option value="us-east-1">us-east-1 (N. Virginia)</option>
                       <option value="us-east-2">us-east-2 (Ohio)</option>
@@ -418,7 +418,7 @@ export function ConnectCloudPage() {
                       value={awsAccountName}
                       onChange={(e) => setAwsAccountName(e.target.value)}
                       placeholder="e.g. Primary Production"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                   </div>
                 </div>
@@ -426,7 +426,7 @@ export function ConnectCloudPage() {
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="vision-button-primary w-full py-3 px-4 rounded-xl font-bold text-xs text-[#0a0a0a] bg-[#84cc16] hover:bg-[#a3e635] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="vision-button-primary w-full py-3 px-4 rounded-xl font-bold text-xs text-[#0a0a0a] bg-[#5B4EF5] hover:bg-[#7C6BFF] flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <span>Connect & Fetch Cost Explorer Data</span>
                     <ArrowRight className="w-4 h-4" />
@@ -450,7 +450,7 @@ export function ConnectCloudPage() {
 
             <div className="wm-block p-8 relative">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#84cc16] flex items-center justify-center text-[#0a0a0a]">
+                <div className="w-10 h-10 rounded-xl bg-[#5B4EF5] flex items-center justify-center text-[#0a0a0a]">
                   <Globe className="w-5 h-5" />
                 </div>
                 <div>
@@ -482,7 +482,7 @@ export function ConnectCloudPage() {
                       value={azureTenantId}
                       onChange={(e) => setAzureTenantId(e.target.value)}
                       placeholder="00000000-0000-0000-0000-000000000000"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                   </div>
                 </div>
@@ -499,7 +499,7 @@ export function ConnectCloudPage() {
                       value={azureClientId}
                       onChange={(e) => setAzureClientId(e.target.value)}
                       placeholder="00000000-0000-0000-0000-000000000000"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                   </div>
                 </div>
@@ -516,7 +516,7 @@ export function ConnectCloudPage() {
                       value={azureClientSecret}
                       onChange={(e) => setAzureClientSecret(e.target.value)}
                       placeholder="Client secret value"
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 pr-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 pl-10 pr-10 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                     />
                     <button
                       type="button"
@@ -537,14 +537,14 @@ export function ConnectCloudPage() {
                     value={azureSubscriptionId}
                     onChange={(e) => setAzureSubscriptionId(e.target.value)}
                     placeholder="Leave blank to auto-discover active subscription"
-                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all"
+                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#5B4EF5] focus:ring-1 focus:ring-[#5B4EF5] transition-all"
                   />
                 </div>
 
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="vision-button-primary w-full py-3 px-4 rounded-xl font-bold text-xs text-[#0a0a0a] bg-[#84cc16] hover:bg-[#a3e635] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="vision-button-primary w-full py-3 px-4 rounded-xl font-bold text-xs text-[#0a0a0a] bg-[#5B4EF5] hover:bg-[#7C6BFF] flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <span>Connect & Fetch Azure Cost Data</span>
                     <ArrowRight className="w-4 h-4" />
@@ -559,15 +559,15 @@ export function ConnectCloudPage() {
         {step === "fetching" && (
           <div className="max-w-md mx-auto text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
             <div className="relative w-20 h-20 mx-auto">
-              <div className="w-20 h-20 rounded-full border-4 border-[#84cc16]/20 border-t-[#84cc16] animate-spin" />
-              <div className="absolute inset-0 flex items-center justify-center text-[#a3e635]">
+              <div className="w-20 h-20 rounded-full border-4 border-[#5B4EF5]/20 border-t-[#5B4EF5] animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center text-[#7C6BFF]">
                 <Cloud className="w-8 h-8 animate-pulse" />
               </div>
             </div>
 
             <div className="space-y-2">
               <h3 className="text-xl font-bold text-white">Fetching Cloud Cost Intelligence</h3>
-              <p className="text-sm text-[#a3e635] font-medium animate-pulse">
+              <p className="text-sm text-[#7C6BFF] font-medium animate-pulse">
                 {fetchProgressStep || "Contacting cloud APIs..."}
               </p>
               <p className="text-xs text-[#a1a1aa] max-w-xs mx-auto pt-2">

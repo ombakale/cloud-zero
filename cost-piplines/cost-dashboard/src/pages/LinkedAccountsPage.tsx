@@ -241,7 +241,7 @@ export function LinkedAccountsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans antialiased selection:bg-[#84cc16] selection:text-white">
+    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans antialiased selection:bg-[#5B4EF5] selection:text-white">
       {/* Top Navbar */}
       <Navbar
         activeProvider="aws"
@@ -402,7 +402,7 @@ export function LinkedAccountsPage() {
                   <h3 className="text-lg font-bold text-white tracking-tight truncate" title={data.accounts[0]?.accountName}>
                     {data.accounts[0]?.accountName || "N/A"}
                   </h3>
-                  <p className="text-xs text-[#a3e635] font-semibold pt-0.5">
+                  <p className="text-xs text-[#7C6BFF] font-semibold pt-0.5">
                     {fmt(data.accounts[0]?.currentSpend || 0)}
                   </p>
                 </div>
@@ -435,7 +435,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setStatusFilter("ALL"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       statusFilter === "ALL"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -445,7 +445,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setStatusFilter("ACTIVE"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       statusFilter === "ACTIVE"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -455,7 +455,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setStatusFilter("SUSPENDED"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       statusFilter === "SUSPENDED"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -469,7 +469,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setBudgetFilter("ALL"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       budgetFilter === "ALL"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -479,7 +479,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setBudgetFilter("BUDGETED"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       budgetFilter === "BUDGETED"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -489,7 +489,7 @@ export function LinkedAccountsPage() {
                     onClick={() => { setBudgetFilter("UNBUDGETED"); setCurrentPage(1); }}
                     className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                       budgetFilter === "UNBUDGETED"
-                        ? "bg-[#84cc16] text-[#0a0a0a] font-bold shadow-sm"
+                        ? "bg-[#5B4EF5] text-[#0a0a0a] font-bold shadow-sm"
                         : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
@@ -510,7 +510,7 @@ export function LinkedAccountsPage() {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#84cc16] focus:outline-none transition-all"
+                className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#5B4EF5] focus:outline-none transition-all"
               />
             </div>
           </CardHeader>
@@ -518,7 +518,7 @@ export function LinkedAccountsPage() {
           <CardContent className="p-0">
             {loading ? (
               <div className="py-20 text-center space-y-3">
-                <RefreshCw className="w-6 h-6 text-[#84cc16] animate-spin mx-auto" />
+                <RefreshCw className="w-6 h-6 text-[#5B4EF5] animate-spin mx-auto" />
                 <p className="text-xs font-medium text-[#a1a1aa]">
                   Loading member accounts from live telemetry...
                 </p>
@@ -543,7 +543,7 @@ export function LinkedAccountsPage() {
                     setStatusFilter("ALL");
                     setBudgetFilter("ALL");
                   }}
-                  className="text-xs text-[#84cc16] underline font-medium cursor-pointer"
+                  className="text-xs text-[#5B4EF5] underline font-medium cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -681,7 +681,7 @@ export function LinkedAccountsPage() {
                         <TableCell className="py-3 px-4 text-center">
                           <Link
                             to={`/linked-accounts/${encodeURIComponent(acc.linkedAccountId || "")}?account=${encodeURIComponent(selectedAwsAccount)}${selectedMonth ? `&month=${encodeURIComponent(selectedMonth)}` : ""}`}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.1] hover:border-[#84cc16]/50 text-white transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.1] hover:border-[#5B4EF5]/50 text-white transition-all cursor-pointer"
                           >
                             <span>Open</span>
                             <ArrowRight className="w-3 h-3 text-[#a1a1aa]" />

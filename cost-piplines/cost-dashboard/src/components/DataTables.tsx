@@ -197,7 +197,7 @@ export function DataTables({ selectedMonth, basePath = "/data" }: DataTablesProp
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#84cc16]" />
+                <Layers className="h-4 w-4 text-[#5B4EF5]" />
                 Cost by Service
               </CardTitle>
               <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -215,7 +215,7 @@ export function DataTables({ selectedMonth, basePath = "/data" }: DataTablesProp
               placeholder="Search services..."
               value={searchServices}
               onChange={(e) => handleSearchServices(e.target.value)}
-              className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#84cc16] focus:outline-none transition-all"
+              className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#5B4EF5] focus:outline-none transition-all"
             />
           </div>
 
@@ -292,7 +292,7 @@ export function DataTables({ selectedMonth, basePath = "/data" }: DataTablesProp
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#a3e635]" />
+                <Layers className="h-4 w-4 text-[#7C6BFF]" />
                 Service Usage Frequency
               </CardTitle>
               <p className="text-xs text-[#a1a1aa] mt-0.5">
@@ -310,7 +310,7 @@ export function DataTables({ selectedMonth, basePath = "/data" }: DataTablesProp
               placeholder="Search recurring services..."
               value={searchRecurring}
               onChange={(e) => handleSearchRecurring(e.target.value)}
-              className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#84cc16] focus:outline-none transition-all"
+              className="w-full bg-[#141414]/90 pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 text-white placeholder-[#a1a1aa] focus:border-[#5B4EF5] focus:outline-none transition-all"
             />
           </div>
 

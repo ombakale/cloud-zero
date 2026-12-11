@@ -11,10 +11,12 @@ import { useCsv } from "@/lib/useCsv";
 import type { MonthTotal, AzureMonthlyTotal } from "@/lib/types";
 import {
   CalendarDays,
-  Layers,
   ChevronDown,
-  ArrowRight,
+  SlidersHorizontal,
+  X,
 } from "lucide-react";
+import { AskKiraWidget } from "@/components/CloudZeroBrand";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -239,156 +241,166 @@ export default function App() {
     return date.toLocaleString("default", { month: "long", year: "numeric" });
   };
 
+  const [controlsOpen, setControlsOpen] = useState(false);
+
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-[#0a0a0a] text-white font-sans antialiased selection:bg-[#84cc16] selection:text-white">
-        {/* Modern Top Navbar */}
+      <div className="min-h-screen bg-[#FCFCFE] text-[#14142B] font-sans antialiased selection:bg-[#5B4EF5] selection:text-white relative">
+        {/* Top Navbar */}
         <Navbar
           activeProvider={activeProvider}
           onProviderChange={handleProviderChange}
         />
 
-        {/* ================================================================= */}
-        {/* VISION UI CONTROL RIBBON (Account + Billing Period + Quick Actions) */}
-        {/* ================================================================= */}
-        <div className="border-b border-white/10 bg-[#141414]/90 backdrop-blur-md px-4 py-3 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4">
-            {/* Left: Active Provider Badge & Context Title */}
-            <div className="flex items-center gap-3">
-              <div className="vision-icon-box h-10 w-10 shrink-0 font-black text-sm text-white">
-                {activeProvider === "aws" ? "AWS" : "AZ"}
+        {/* Floating "Controls" Pill (left edge, matching CloudZero screenshot) */}
+        <div className="fixed left-3 top-[68px] z-40">
+          <button
+            type="button"
+            onClick={() => setControlsOpen((v) => !v)}
+            className="flex items-center gap-1.5 rounded-full bg-white border border-[#ECEAF5] hover:border-[#D7D2FE] px-3 py-1.5 text-[11.5px] font-semibold text-[#14142B] shadow-[0_4px_14px_rgba(20,20,43,0.07)] transition-all cursor-pointer"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#5B4EF5]" />
+            <span>Controls</span>
+          </button>
+
+          {controlsOpen && (
+            <div className="mt-2 w-64 rounded-2xl bg-white border border-[#ECEAF5] p-4 shadow-[0_18px_40px_-12px_rgba(20,20,43,0.16)] space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#14142B]">
+                  Workspace Controls
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setControlsOpen(false)}
+                  className="text-[#9E9DAE] hover:text-[#14142B] cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
               </div>
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h1 className="text-base font-bold tracking-tight text-white">
-                    {activeProvider === "aws"
-                      ? "Amazon Web Services FinOps"
-                      : "Microsoft Azure FinOps"}
-                  </h1>
-                  <span className="vision-badge-green text-[10px] font-semibold py-0.5 px-2 flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#01b574] animate-pulse" />
-                    Live Telemetry
-                  </span>
-                </div>
-                <p className="text-xs text-[#a1a1aa]">
-                  {activeProvider === "aws"
-                    ? "Detailed cost breakdowns, utilization, MoM fluctuations & budgets"
-                    : "Subscriptions, resource groups, meters & budget compliance"}
-                </p>
-              </div>
-            </div>
-
-            {/* Right: Modern Dropdowns for Account & Period */}
-            <div className="flex flex-wrap items-center gap-3">
-              {/* Account Dropdown for AWS */}
-              {activeProvider === "aws" && awsAccounts.length > 0 && (
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#141414]/90 px-3 py-1.5 shadow-sm">
-                  <Layers className="h-4 w-4 text-[#84cc16] shrink-0" />
-                  <div className="flex flex-col">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#a1a1aa]">
-                      Root Account
-                    </span>
-                    <div className="relative">
-                      <select
-                        value={selectedAwsAccount}
-                        onChange={(e) => setSelectedAwsAccount(e.target.value)}
-                        className="appearance-none bg-transparent pr-5 text-xs font-bold text-white focus:outline-none cursor-pointer"
-                        title="Select AWS Account"
-                      >
-                        {awsAccounts.map((acc) => (
-                          <option
-                            key={acc.id}
-                            value={acc.id}
-                            className="bg-[#0a0a0a] text-white font-medium"
-                          >
-                            {acc.accountName || acc.name}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#a1a1aa]" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Account Dropdown for Azure */}
-              {activeProvider === "azure" && azureAccounts.length > 0 && (
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#141414]/90 px-3 py-1.5 shadow-sm">
-                  <Layers className="h-4 w-4 text-[#a3e635] shrink-0" />
-                  <div className="flex flex-col">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#a1a1aa]">
-                      Billing Account
-                    </span>
-                    <div className="relative">
-                      <select
-                        value={selectedAzureAccount}
-                        onChange={(e) => setSelectedAzureAccount(e.target.value)}
-                        className="appearance-none bg-transparent pr-5 text-xs font-bold text-white focus:outline-none cursor-pointer max-w-[200px] truncate"
-                        title="Select Azure Account"
-                      >
-                        {azureAccounts.map((acc) => (
-                          <option
-                            key={acc.id}
-                            value={acc.id}
-                            className="bg-[#0a0a0a] text-white font-medium"
-                          >
-                            {acc.accountName || acc.name}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#a1a1aa]" />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Billing Period Selector */}
               {months.length > 0 && (
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#141414]/90 px-3 py-1.5 shadow-sm">
-                  <CalendarDays className="h-4 w-4 text-[#84cc16] shrink-0" />
-                  <div className="flex flex-col">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#a1a1aa]">
-                      Billing Period
-                    </span>
-                    <div className="relative">
-                      <select
-                        value={selectedMonth}
-                        onChange={(e) => setSelectedMonth(e.target.value)}
-                        className="appearance-none bg-transparent pr-5 text-xs font-bold text-white focus:outline-none cursor-pointer"
-                        title="Select Billing Month"
-                      >
-                        {months.map((m) => (
-                          <option
-                            key={m}
-                            value={m}
-                            className="bg-[#0a0a0a] text-white font-medium"
-                          >
-                            {formatMonthName(m)}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#a1a1aa]" />
-                    </div>
-                  </div>
+                <div>
+                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-[#6E6D7A] mb-1">
+                    Reporting Period
+                  </label>
+                  <select
+                    value={selectedMonth}
+                    onChange={(e) => setSelectedMonth(e.target.value)}
+                    className="w-full rounded-xl bg-[#FAF9FD] border border-[#E5E3F1] px-2.5 py-1.5 text-xs font-semibold text-[#14142B] outline-none"
+                  >
+                    {months.map((m) => (
+                      <option key={m} value={m}>
+                        {formatMonthName(m)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               )}
-
-              {/* Quick Jump Action Link */}
-              <Link
-                to={activeProvider === "aws" ? "/linked-accounts" : "/azure/subscriptions"}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.1] hover:border-[#84cc16]/50 px-3 py-2 text-xs font-semibold text-white transition-all shadow-sm"
-              >
-                <span>{activeProvider === "aws" ? "Linked Accounts" : "Subscriptions"}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#a1a1aa]" />
-              </Link>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-xs font-medium text-[#6E6D7A]">Theme</span>
+                <ThemeToggle />
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* ================================================================= */}
         {/* MAIN ANALYTICS DASHBOARD BODY                                     */}
         {/* ================================================================= */}
-        <main className="mx-auto max-w-[1600px] space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-[1600px] space-y-6 px-4 py-5 sm:px-6 lg:px-8">
+          {/* Hero Spend & Governance Banner Card */}
+          <div className="relative overflow-hidden rounded-[18px] bg-white border border-[#ECEAF5] shadow-[0_2px_14px_rgba(20,20,43,0.03)]">
+            {/* Top Indigo-Purple Gradient Accent Bar */}
+            <div
+              className="h-[3.5px] w-full"
+              style={{
+                background:
+                  "linear-gradient(90deg, #7C6BFF 0%, #5B4EF5 50%, #818CF8 100%)",
+              }}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+              {/* Left: [AWS] Spend & Governance Overview */}
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[15px] font-bold text-[#5B4EF5] tracking-tight">
+                    [{activeProvider === "aws" ? "AWS" : "AZURE"}]
+                  </span>
+                  <h1 className="text-[16px] font-bold tracking-tight text-[#14142B]">
+                    Spend &amp; Governance Overview
+                  </h1>
+                </div>
+                <p className="text-[12px] text-[#6E6D7A] mt-0.5">
+                  Active scope &middot;{" "}
+                  {activeProvider === "aws"
+                    ? currentAwsAccount?.accountName ||
+                      currentAwsAccount?.name ||
+                      "AWS Account 1 (Primary)"
+                    : currentAzureAccount?.accountName ||
+                      currentAzureAccount?.name ||
+                      "Azure Subscription (Primary)"}
+                </p>
+              </div>
+
+              {/* Right: Account Dropdown Pill + Reporting Period Pill */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {months.length > 0 && (
+                  <div className="relative flex items-center gap-1.5 rounded-full bg-[#FAF9FD] border border-[#E5E3F1] px-3.5 py-1.5 text-xs font-semibold text-[#14142B]">
+                    <CalendarDays className="h-3.5 w-3.5 text-[#5B4EF5] shrink-0" />
+                    <select
+                      value={selectedMonth}
+                      onChange={(e) => setSelectedMonth(e.target.value)}
+                      className="appearance-none bg-transparent pr-4 text-xs font-semibold text-[#14142B] focus:outline-none cursor-pointer"
+                      title="Select Billing Month"
+                    >
+                      {months.map((m) => (
+                        <option key={m} value={m}>
+                          {formatMonthName(m)}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6E6D7A]" />
+                  </div>
+                )}
+
+                {activeProvider === "aws" && awsAccounts.length > 0 && (
+                  <div className="relative flex items-center rounded-full bg-[#FAF9FD] border border-[#E5E3F1] px-4 py-1.5">
+                    <select
+                      value={selectedAwsAccount}
+                      onChange={(e) => setSelectedAwsAccount(e.target.value)}
+                      className="appearance-none bg-transparent pr-5 text-xs font-semibold text-[#14142B] focus:outline-none cursor-pointer"
+                      title="Select AWS Account"
+                    >
+                      {awsAccounts.map((acc) => (
+                        <option key={acc.id} value={acc.id}>
+                          {acc.accountName || acc.name} ({acc.id})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6E6D7A]" />
+                  </div>
+                )}
+
+                {activeProvider === "azure" && azureAccounts.length > 0 && (
+                  <div className="relative flex items-center rounded-full bg-[#FAF9FD] border border-[#E5E3F1] px-4 py-1.5">
+                    <select
+                      value={selectedAzureAccount}
+                      onChange={(e) => setSelectedAzureAccount(e.target.value)}
+                      className="appearance-none bg-transparent pr-5 text-xs font-semibold text-[#14142B] focus:outline-none cursor-pointer max-w-[240px] truncate"
+                      title="Select Azure Account"
+                    >
+                      {azureAccounts.map((acc) => (
+                        <option key={acc.id} value={acc.id}>
+                          {acc.accountName || acc.name} ({acc.id})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6E6D7A]" />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
           <ErrorBoundary>
             {activeProvider === "aws" ? (
               <>
@@ -405,6 +417,8 @@ export default function App() {
             )}
           </ErrorBoundary>
         </main>
+
+        <AskKiraWidget />
       </div>
     </TooltipProvider>
   );

@@ -445,7 +445,7 @@ export function MultiCloudOverviewPage() {
 
                 <Link
                   to="/azure"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#84cc16]/15 text-sky-700 dark:text-sky-400 border border-sky-500/20 px-3 py-2 text-xs font-bold hover:bg-[#84cc16]/20 transition-all shadow-2xs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5B4EF5]/15 text-sky-700 dark:text-sky-400 border border-sky-500/20 px-3 py-2 text-xs font-bold hover:bg-[#5B4EF5]/20 transition-all shadow-2xs"
                 >
                   <BarChart3 className="w-4 h-4 text-sky-600" />
                   <span>Azure Analytics</span>
@@ -455,7 +455,7 @@ export function MultiCloudOverviewPage() {
                 
                 <Link
                   to="/connect"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#84cc16] hover:bg-indigo-700 text-white px-3.5 py-2 text-xs font-bold shadow-xs transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5B4EF5] hover:bg-indigo-700 text-white px-3.5 py-2 text-xs font-bold shadow-xs transition-all"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Connect Account</span>
@@ -494,7 +494,7 @@ export function MultiCloudOverviewPage() {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     Azure {azureMonthLabel} Spend
                   </span>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#84cc16]/15 text-sky-600 font-black text-xs">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5B4EF5]/15 text-sky-600 font-black text-xs">
                     AZ
                   </div>
                 </div>
@@ -502,7 +502,7 @@ export function MultiCloudOverviewPage() {
                   ₹{totalAzureSpend.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                 </div>
                 <div className="flex items-center gap-2 mt-1 text-xs text-slate-500">
-                  <span className="text-[#a3e635] font-semibold">
+                  <span className="text-[#7C6BFF] font-semibold">
                     {azureCoveragePct}% budgeted
                   </span>
                   <span>•</span>
@@ -631,7 +631,7 @@ export function MultiCloudOverviewPage() {
                       <div className="text-xs font-bold text-zinc-100">
                         Budget Coverage
                       </div>
-                      <div className="text-xs font-extrabold text-[#a3e635]">
+                      <div className="text-xs font-extrabold text-[#7C6BFF]">
                         {awsSummary ? awsSummary.totalAccounts : "--"} Total Org Accounts
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-slate-500">
@@ -775,7 +775,7 @@ export function MultiCloudOverviewPage() {
                             AWS Budgets Tracking
                           </span>
                         </div>
-                        <span className="text-[11px] font-bold text-[#a3e635]">
+                        <span className="text-[11px] font-bold text-[#7C6BFF]">
                           {validAwsBudgets.length} active
                         </span>
                       </div>
@@ -855,7 +855,7 @@ export function MultiCloudOverviewPage() {
                 <div className="pt-2 flex justify-end">
                   <Link
                     to="/linked-accounts"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#a3e635] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C6BFF] hover:underline"
                   >
                     <span>View all AWS Linked Accounts</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -871,7 +871,7 @@ export function MultiCloudOverviewPage() {
               {/* Card Header */}
               <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-sky-500/5 via-white to-transparent dark:from-sky-500/10 dark:via-slate-900 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 shrink-0 rounded-2xl bg-[#84cc16]/15 border border-sky-500/20 flex items-center justify-center text-sky-600 font-black text-sm shadow-2xs">
+                  <div className="h-10 w-10 shrink-0 rounded-2xl bg-[#5B4EF5]/15 border border-sky-500/20 flex items-center justify-center text-sky-600 font-black text-sm shadow-2xs">
                     AZ
                   </div>
                   <div>
@@ -917,14 +917,14 @@ export function MultiCloudOverviewPage() {
                   <div className="sm:col-span-5 rounded-2xl border border-white/10 bg-slate-50/60 dark:bg-slate-800/30 p-4 flex items-center gap-4">
                     <CoverageGauge
                       percentage={azureCoveragePct}
-                      colorClass="text-[#84cc16]"
+                      colorClass="text-[#5B4EF5]"
                       size={64}
                     />
                     <div className="space-y-1">
                       <div className="text-xs font-bold text-zinc-100">
                         Azure Coverage
                       </div>
-                      <div className="text-xs font-extrabold text-[#a3e635]">
+                      <div className="text-xs font-extrabold text-[#7C6BFF]">
                         {azureBudgetedAccounts} of {azureTotalAccounts} Subscriptions
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-purple-600 font-bold">
@@ -1079,7 +1079,7 @@ export function MultiCloudOverviewPage() {
                 <div className="pt-2 flex justify-end">
                   <Link
                     to="/azure/subscriptions"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#a3e635] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C6BFF] hover:underline"
                   >
                     <span>View all Azure Subscriptions</span>
                     <ExternalLink className="w-3.5 h-3.5" />
